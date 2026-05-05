@@ -12,8 +12,8 @@ connectDB()
 
 const allowedOrigins = [
   'http://localhost:5173',
-  'https://phantom-ten-lime.vercel.app',
-  'https://www.phantom-ten-lime.vercel.app',
+  'https://phantom-autocenter.vercel.app',
+  'https://www.phantom-autocenter.vercel.app',
 ]
 
 app.use(cors({
