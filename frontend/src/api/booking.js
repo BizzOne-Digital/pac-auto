@@ -1,4 +1,4 @@
-const BOOKING_API_URL = 'http://localhost:5000/booking'
+const BOOKING_API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/booking`
 
 export const createBooking = async (data) => {
   let response
