@@ -19,6 +19,8 @@ const allowedOrigins = [
   'https://www.phantomautocenter.vercel.app',
   'https://phantom-autocenterr.vercel.app',
   'https://www.phantom-autocenterr.vercel.app',
+  'https://phantom-autocenter-pac.com',
+  'https://www.phantom-autocenter-pac.com',
 ]
 
 app.use(cors({
