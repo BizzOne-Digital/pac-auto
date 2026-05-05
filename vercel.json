@@ -1,4 +1,11 @@
 {
   "buildCommand": "cd frontend && npm install && npm run build",
-  "outputDirectory": "frontend/dist"
+  "outputDirectory": "frontend/dist",
+  "installCommand": "npm install",
+  "rewrites": [
+    {
+      "source": "/api/booking",
+      "destination": "/api/booking.js"
+    }
+  ]
 }

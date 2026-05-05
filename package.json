@@ -1,0 +1,8 @@
+{
+  "name": "phantom-autocare",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "mongoose": "^8.0.0"
+  }
+}
