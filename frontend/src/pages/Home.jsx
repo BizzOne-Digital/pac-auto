@@ -5,6 +5,7 @@ import './Home.css'
 import services from '../data/services'
 import Reviews from '../components/Reviews'
 import BeforeAfterSection from '../components/BeforeAfterSection'
+import WhyChooseUs from '../components/WhyChooseUs'
 
 // Hook for scroll-triggered animations
 function useScrollAnimation(threshold = 0.2) {
@@ -48,7 +49,7 @@ function AnimatedServiceCard({ service, direction, delay }) {
   )
 }
 
-const heroImages = ['/HomePic1.jpg', '/HomePic2.jpg', '/HomePic3.jpg']
+const heroImages = ['/H1%20(2).jpg', '/H2.jpg', '/H3.jpg']
 
 const statsData = [
   { icon: FiClock, target: 65250, suffix: '+', label: 'Hours of Works' },
@@ -80,15 +81,15 @@ function useCountUp(target, duration = 2000, start = false) {
 function StatCard({ icon: Icon, target, suffix, label, start }) {
   const count = useCountUp(target, 2000, start)
   return (
-    <article className="stats-card">
+    <div className="stat-item">
       <div className="stats-icon">
-        <Icon size={32} />
+        <Icon size={24} />
       </div>
       <div className="stats-number">
         {count.toLocaleString()}{suffix}
       </div>
       <div className="stats-label">{label}</div>
-    </article>
+    </div>
   )
 }
 
@@ -112,19 +113,17 @@ function StatsSection() {
 
   return (
     <section className="stats-section" ref={ref} aria-label="Statistics">
-      <div className="stats-section__inner">
-        <div className="stats-grid">
-          {statsData.map((stat, index) => (
-            <StatCard
-              key={index}
-              icon={stat.icon}
-              target={stat.target}
-              suffix={stat.suffix}
-              label={stat.label}
-              start={start}
-            />
-          ))}
-        </div>
+      <div className="stats-container">
+        {statsData.map((stat, index) => (
+          <StatCard
+            key={index}
+            icon={stat.icon}
+            target={stat.target}
+            suffix={stat.suffix}
+            label={stat.label}
+            start={start}
+          />
+        ))}
       </div>
     </section>
   )
@@ -132,48 +131,188 @@ function StatsSection() {
 
 function Home() {
   const [activeImageIndex, setActiveImageIndex] = useState(0)
+  const [imagesLoaded, setImagesLoaded] = useState(true)
 
   useEffect(() => {
+    // Preload hero images
+    const preloadImages = () => {
+      const imagePromises = heroImages.map(src => {
+        return new Promise((resolve, reject) => {
+          const img = new Image()
+          img.src = src
+          console.log('Loading image:', src)
+          img.onload = () => {
+            console.log('Image loaded successfully:', src)
+            resolve(img)
+          }
+          img.onerror = (err) => {
+            console.error('Error loading image:', src, err)
+            reject(err)
+          }
+        })
+      })
+
+      Promise.all(imagePromises)
+        .then(() => {
+          console.log('All images loaded successfully')
+          setImagesLoaded(true)
+        })
+        .catch(err => console.error('Error preloading images:', err))
+    }
+
+    preloadImages()
+
     const intervalId = setInterval(() => {
       setActiveImageIndex((current) => (current + 1) % heroImages.length)
-    }, 4500)
+    }, 8000)
 
     return () => clearInterval(intervalId)
   }, [])
 
   const previewServices = services.slice(0, 3)
 
-  // Animation directions for each card
-  const slideDirections = ['slide-left', 'slide-up', 'slide-right']
+  // Animation directions for each card - all slide from left
+  const slideDirections = ['slide-left', 'slide-left', 'slide-left']
 
   return (
     <>
       <section className="hero-section">
+        {/* Premium Side Elements */}
+        <div className="hero-side-elements">
+          <div className="hero-side-element hero-side-left">
+            <div className="side-element-content">
+              <div className="side-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <span>Premium Quality</span>
+            </div>
+          </div>
+          <div className="hero-side-element hero-side-right">
+            <div className="side-element-content">
+              <div className="side-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <span>Fast Service</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Enhanced Hero Slider */}
         <div className="hero-slider" aria-hidden="true">
           {heroImages.map((image, index) => (
             <div
               key={image}
-              className={`hero-slide ${index === activeImageIndex ? 'active' : ''}`}
-              style={{ backgroundImage: `url(${image})` }}
-            />
+              className={`hero-slide ${index === activeImageIndex ? 'active' : ''} ${!imagesLoaded ? 'loading' : ''}`}
+            >
+              <img
+                src={image}
+                alt={`Hero slide ${index + 1}`}
+                className="hero-slide-img"
+                onLoad={() => console.log('Hero image loaded:', image)}
+                onError={(e) => {
+                  console.error('Hero slide image failed to load:', image)
+                  // Fallback to a working image
+                  e.target.src = '/HeroPic2.jpg'
+                }}
+              />
+            </div>
           ))}
         </div>
 
-        <div className="hero-overlay" />
+        {/* Premium Overlay with Animation */}
+        <div className="hero-overlay">
+          <div className="overlay-gradient" />
+          <div className="overlay-particles">
+            {[...Array(20)].map((_, i) => (
+              <div key={i} className="particle" style={{ '--delay': `${i * 0.3}s` }} />
+            ))}
+          </div>
+        </div>
 
+        {/* Enhanced Hero Content with Premium Animations */}
         <div className="hero-content">
-          <h1>Premium Car Care & Mobile Detailing Services</h1>
-          <p>
-            Mechanical Repairs • Customization • Professional Mobile Detailing
-          </p>
+          <div className="hero-text-wrapper">
+            <h1 className="hero-title">
+              <span className="title-line">Premium Car Care</span>
+              <span className="title-line">& Mobile Detailing</span>
+            </h1>
+            <p className="hero-subtitle">
+              Mechanical Repairs • Customization • Professional Mobile Detailing
+            </p>
+          </div>
 
           <div className="hero-actions">
             <Link to="/mobile-detailing" className="hero-btn primary-btn">
-              Book Mobile Detailing
+              <span className="btn-content">
+                <span>Book Mobile Detailing</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+              <div className="btn-glow" />
             </Link>
             <Link to="/services" className="hero-btn secondary-btn">
-              Explore Services
+              <span className="btn-content">
+                <span>Explore Services</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+              <div className="btn-glow" />
             </Link>
+          </div>
+        </div>
+
+        {/* Premium Indicators */}
+        <div className="hero-indicators">
+          {heroImages.map((_, index) => (
+            <button
+              key={index}
+              className={`indicator ${index === activeImageIndex ? 'active' : ''}`}
+              onClick={() => setActiveImageIndex(index)}
+              aria-label={`Go to slide ${index + 1}`}
+            >
+              <span className="indicator-dot" />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Luxury Appointment Section */}
+      <section className="luxury-appointment-section">
+        <div className="luxury-appointment-container">
+          <div className="luxury-appointment-content">
+            <h2 className="luxury-title">Want your car to shine like new again?</h2>
+            <p className="luxury-subtitle">Experience premium detailing services that bring back the showroom shine</p>
+            <div className="luxury-buttons">
+              <button className="luxury-btn primary-luxury-btn">
+                <span className="luxury-btn-content">
+                  <span>Book Now</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+                <div className="luxury-btn-glow" />
+              </button>
+              <button className="luxury-btn secondary-luxury-btn">
+                <span className="luxury-btn-content">
+                  <span>Make Appointment</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+                <div className="luxury-btn-glow" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -191,7 +330,7 @@ function Home() {
                 key={service.id}
                 service={service}
                 direction={slideDirections[index % slideDirections.length]}
-                delay={`${index * 150}ms`}
+                delay={`${index * 300}ms`}
               />
             ))}
           </div>
@@ -276,32 +415,62 @@ function Home() {
         </div>
       </section>
 
-      <section className="why-preview" aria-label="Why choose us">
-        <div className="why-preview__inner">
-          <header className="why-preview__head">
-            <h2>Why Choose Us</h2>
-            <p>Luxury-grade care, delivered with precision and consistency.</p>
-          </header>
+      <WhyChooseUs />
 
-          <div className="why-preview__grid">
-            <article className="why-preview__card">
-              <div className="why-preview__title">Premium Products</div>
-              <div className="why-preview__desc">
-                High-end compounds, coatings, and tools designed for deep gloss and long-lasting results.
-              </div>
-            </article>
-            <article className="why-preview__card">
-              <div className="why-preview__title">Trusted Process</div>
-              <div className="why-preview__desc">
-                Careful prep, controlled finishing, and clean delivery—no shortcuts, no harsh surprises.
-              </div>
-            </article>
-            <article className="why-preview__card">
-              <div className="why-preview__title">Mobile Convenience</div>
-              <div className="why-preview__desc">
-                We come to you for detailing—home or office—so your time stays protected.
-              </div>
-            </article>
+      {/* Car Brand Logo Strip Slider */}
+      <section className="brand-logo-strip">
+        <div className="brand-logo-container">
+          <div className="brand-logo-track">
+            {/* First set of logos */}
+            <div className="brand-logo-item">
+              <img src="/BMW.png" alt="BMW" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Merceds.png" alt="Mercedes" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Audi.png" alt="Audi" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Tesla.png" alt="Tesla" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Honda.png" alt="Toyota" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/wolksWagan.png" alt="Volkswagen" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Mitsubishi.png" alt="Mitsubishi" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Audi.png" alt="Porsche" className="brand-logo" />
+            </div>
+            {/* Duplicate set for seamless loop */}
+            <div className="brand-logo-item">
+              <img src="/BMW.png" alt="BMW" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Merceds.png" alt="Mercedes" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Audi.png" alt="Audi" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Tesla.png" alt="Tesla" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Honda.png" alt="Toyota" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/wolksWagan.png" alt="Volkswagen" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Mitsubishi.png" alt="Mitsubishi" className="brand-logo" />
+            </div>
+            <div className="brand-logo-item">
+              <img src="/Audi.png" alt="Porsche" className="brand-logo" />
+            </div>
           </div>
         </div>
       </section>

@@ -46,7 +46,7 @@ html::-webkit-scrollbar {
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #000;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
   color: #fff;
   padding-top: var(--nav-offset);
   overflow-x: hidden !important;
@@ -71,10 +71,11 @@ body::-webkit-scrollbar {
   align-items: center;
   justify-content: space-between;
   padding: 12px 20px;
-  background: rgba(15, 15, 15, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(25, 25, 25, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .site-nav-top {
@@ -91,47 +92,6 @@ body::-webkit-scrollbar {
   gap: 12px;
 }
 
-.cart-btn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  border-radius: 14px;
-  padding: 10px;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.cart-btn:hover {
-  transform: scale(1.03);
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.cart-btn svg {
-  width: 20px;
-  height: 20px;
-}
-
-.cart-count {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 10px;
-  min-width: 18px;
-  text-align: center;
-  line-height: 1.2;
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
-}
 
 .site-logo {
   text-decoration: none;
@@ -155,20 +115,22 @@ body::-webkit-scrollbar {
 
 .nav-toggle {
   display: none;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(45, 45, 45, 0.6);
   color: #fff;
   border-radius: 14px;
   padding: 10px 10px;
   cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
 .nav-toggle:hover {
   transform: scale(1.03);
   border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(65, 65, 65, 0.8);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
 }
 
 .nav-toggle span {
@@ -207,10 +169,14 @@ body::-webkit-scrollbar {
   padding: 8px 10px;
   border-radius: 999px;
   line-height: 1;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .site-nav-links a:hover {
   color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
 }
 
 /* Footer is styled via `components/Footer.css`. */
@@ -248,7 +214,7 @@ body::-webkit-scrollbar {
   }
 
   .site-nav-links[data-open='true'] {
-    max-height: 300px;
+    max-height: 400px;
     opacity: 1;
     transform: translateY(0);
   }
@@ -256,8 +222,9 @@ body::-webkit-scrollbar {
   .site-nav-links a {
     padding: 12px 12px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(45, 45, 45, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.3s ease;
   }
 }
 

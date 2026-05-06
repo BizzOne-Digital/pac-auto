@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FiArrowUpRight, FiMail, FiMapPin, FiPhone } from 'react-icons/fi'
+import { FiArrowUpRight, FiPhone, FiMail, FiMapPin } from 'react-icons/fi'
 import './Footer.css'
 import logo from '/Logo.png'
 
@@ -60,21 +60,38 @@ function Footer() {
 
           <section className="lux-footer__col" aria-label="Contact">
             <div className="lux-footer__title">Contact</div>
-            <ul className="lux-footer__list">
-              <li>
-                <a className="lux-footer__link" href="tel:+923001234567">
-                  <FiPhone aria-hidden="true" /> +92 300 123 4567
-                </a>
-              </li>
-              <li>
-                <a className="lux-footer__link" href="mailto:book@autodetailpro.com">
-                  <FiMail aria-hidden="true" /> book@pac.com
-                </a>
-              </li>
-              <li className="lux-footer__muted">
-                <FiMapPin aria-hidden="true" /> Available in your city (Mobile Service)
-              </li>
-            </ul>
+            <div className="lux-footer__contact-info">
+              <div className="contact-item">
+                <div className="contact-icon">
+                  <FiPhone size={16} />
+                </div>
+                <div className="contact-text">
+                  <a href="tel:905-299-9267" className="contact-link">
+                    905-299-9267
+                  </a>
+                </div>
+              </div>
+              <div className="contact-item">
+                <div className="contact-icon">
+                  <FiMail size={16} />
+                </div>
+                <div className="contact-text">
+                  <a href="mailto:info@phantomautocenter.com" className="contact-link">
+                    info@phantomautocenter.com
+                  </a>
+                </div>
+              </div>
+              <div className="contact-item">
+                <div className="contact-icon">
+                  <FiMapPin size={16} />
+                </div>
+                <div className="contact-text">
+                  <span className="contact-link">
+                    345 Wyecroft Road Unit 5 & 6
+                  </span>
+                </div>
+              </div>
+            </div>
           </section>
         </div>
       </div>

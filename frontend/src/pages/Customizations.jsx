@@ -37,6 +37,10 @@ return (
 
       {/* Cinematic Hero Section */}
       <section className={`customizations-hero ${isLoaded ? 'loaded' : ''}`}>
+        <div className="hero-background">
+          <img src="/car interior ambient lighting neon luxury night.jpg" alt="Luxury Car Customizations" className="hero-bg-image" />
+          <div className="hero-overlay" />
+        </div>
         <div className="hero-content-wrapper">
           <div className="hero-badge">
             <span className="badge-dot" />
@@ -201,6 +205,11 @@ return (
 
       {/* Feature Highlights */}
       <section className={`feature-highlights ${isLoaded ? 'loaded' : ''}`}>
+        <div className="wave-transition wave-top">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,30 1440,60 L1440,120 L0,120 Z" fill="#ffffff"/>
+          </svg>
+        </div>
         <div className="highlights-grid">
           <div className="highlight-card">
             <div className="highlight-icon">
@@ -244,6 +253,85 @@ return (
             <h4>Expert Craftsmen</h4>
             <p>Certified professionals with years of experience</p>
           </div>
+        </div>
+        <div className="wave-transition wave-bottom">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,60 C360,0 720,120 1080,60 C1260,30 1380,90 1440,60 L1440,0 L0,0 Z" fill="#080808"/>
+          </svg>
+        </div>
+      </section>
+
+      {/* Customization Image Gallery with Unique Animations */}
+      <section className={`customization-gallery ${isLoaded ? 'loaded' : ''}`}>
+        <div className="gallery-header-cinematic">
+          <div className="header-badge">
+            <span className="badge-glow" />
+            <span>Gallery Showcase</span>
+          </div>
+          <h2 className="gallery-title-cinematic">Our Customization Portfolio</h2>
+          <p className="gallery-subtitle-cinematic">Explore our stunning transformations and premium upgrades</p>
+        </div>
+        
+        <div className="gallery-grid-cinematic">
+          {customizations.map((item, index) => (
+            <div 
+              key={item.id} 
+              className="gallery-item-cinematic"
+              style={{ '--item-index': index }}
+            >
+              <div className="gallery-frame">
+                <div className="gallery-shimmer-wrapper">
+                  <div className="gallery-shimmer-line" />
+                  <div className="gallery-shimmer-line" />
+                  <div className="gallery-shimmer-line" />
+                </div>
+                
+                <img
+                  src={item.image.replace(/ /g, '%20')}
+                  alt={item.title}
+                  className="gallery-image-cinematic"
+                  loading="lazy"
+                  style={{ '--image-delay': `${index * 0.15}s` }}
+                  onLoad={(e) => {
+                    setTimeout(() => {
+                      e.target.classList.add('loaded')
+                    }, index * 150)
+                  }}
+                  onError={(e) => {
+                    e.target.src = '/ShineService.jpg'
+                    setTimeout(() => {
+                      e.target.classList.add('loaded')
+                    }, index * 150)
+                  }}
+                />
+                
+                <div className="gallery-overlay-cinematic">
+                  <div className="overlay-content">
+                    <h3 className="overlay-title">{item.title}</h3>
+                    <p className="overlay-description">{item.description}</p>
+                    <div className="overlay-action">
+                      <span>View Details</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="gallery-frame-border" />
+                <div className="gallery-corner-decoration gallery-corner-tl" />
+                <div className="gallery-corner-decoration gallery-corner-tr" />
+                <div className="gallery-corner-decoration gallery-corner-bl" />
+                <div className="gallery-corner-decoration gallery-corner-br" />
+              </div>
+              
+              <div className="gallery-info">
+                <h3 className="gallery-item-title">{item.title}</h3>
+                <p className="gallery-item-description">{item.description}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

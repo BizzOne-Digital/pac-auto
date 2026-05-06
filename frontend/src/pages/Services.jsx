@@ -8,6 +8,7 @@ const CAROUSEL_SERVICES = [
     description: 'Expert interior and exterior detailing for a showroom finish. Ceramic coating, paint correction, and luxury treatment.',
     image: '/Serive1.jpg',
     tag: 'Most Popular',
+    features: ['Ceramic Coating', 'Paint Correction', 'Interior Deep Clean', 'Leather Treatment']
   },
   {
     id: 2,
@@ -15,6 +16,7 @@ const CAROUSEL_SERVICES = [
     description: 'Advanced computer diagnostics and engine tuning. Keep your vehicle performing at peak efficiency.',
     image: '/serivce2.jpg',
     tag: 'Expert Service',
+    features: ['ECU Tuning', 'Performance Analysis', 'Fault Detection', 'Fuel System Check']
   },
   {
     id: 3,
@@ -22,6 +24,7 @@ const CAROUSEL_SERVICES = [
     description: 'Complete brake inspection, pad replacement, and rotor resurfacing. Safety is our priority.',
     image: '/service3.jpg',
     tag: 'Safety First',
+    features: ['Brake Inspection', 'Pad Replacement', 'Rotor Resurfacing', 'Fluid Flush']
   },
   {
     id: 4,
@@ -29,6 +32,23 @@ const CAROUSEL_SERVICES = [
     description: 'Custom modifications, ambient lighting, starlight roofs, and premium accessory installations.',
     image: '/service4.jpg',
     tag: 'Premium',
+    features: ['Custom Lighting', 'Starlight Roofs', 'Audio Systems', 'Interior Styling']
+  },
+  {
+    id: 5,
+    title: 'Performance Tuning',
+    description: 'Professional performance enhancement with dyno testing and custom ECU mapping.',
+    image: '/ShineService.jpg',
+    tag: 'High Performance',
+    features: ['Dyno Testing', 'ECU Mapping', 'Exhaust Systems', 'Suspension Setup']
+  },
+  {
+    id: 6,
+    title: 'Protection Packages',
+    description: 'Paint protection film, ceramic coatings, and environmental protection solutions.',
+    image: '/paint protection film glossy car surface close up.jpg',
+    tag: 'Protection',
+    features: ['PPF Installation', 'Ceramic Coating', 'Window Tinting', 'Undercoating']
   },
 ]
 
@@ -108,6 +128,10 @@ function Services() {
 
       {/* Hero Section */}
       <section className={`services-hero ${isLoaded ? 'loaded' : ''}`}>
+        <div className="hero-background">
+          <img src="/CarServiceMan1.jpg" alt="Premium Car Services" className="hero-bg-image" />
+          <div className="hero-overlay" />
+        </div>
         <div className="services-hero__content">
           <h1 className="hero-title">
             <span className="title-line title-line-1">Premium</span>
@@ -190,6 +214,19 @@ function Services() {
                     <div className="service-content">
                       <h3 className="service-title">{service.title}</h3>
                       <p className="service-description">{service.description}</p>
+                      
+                      {/* Features List */}
+                      <div className="service-features">
+                        {service.features.map((feature, idx) => (
+                          <div key={idx} className="service-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span>{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                      
                       <button className="service-cta">
                         <span>Book Now</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -279,6 +316,142 @@ function Services() {
             <h4>Secure Service</h4>
             <p>Your vehicle is protected</p>
           </div>
+        </div>
+      </section>
+
+      {/* Premium Process Section */}
+      <section className={`services-process ${isLoaded ? 'loaded' : ''}`}>
+        <div className="process-container">
+          <div className="process-header">
+            <h2>Our Premium Process</h2>
+            <p>Every service follows our meticulous 5-step process for perfection</p>
+          </div>
+          <div className="process-timeline">
+            <div className="process-step">
+              <div className="step-number">1</div>
+              <div className="step-content">
+                <h3>Consultation</h3>
+                <p>Personalized assessment of your vehicle's needs</p>
+              </div>
+            </div>
+            <div className="process-step">
+              <div className="step-number">2</div>
+              <div className="step-content">
+                <h3>Preparation</h3>
+                <p>Careful preparation and protection of all surfaces</p>
+              </div>
+            </div>
+            <div className="process-step">
+              <div className="step-number">3</div>
+              <div className="step-content">
+                <h3>Execution</h3>
+                <p>Precision application of premium products and techniques</p>
+              </div>
+            </div>
+            <div className="process-step">
+              <div className="step-number">4</div>
+              <div className="step-content">
+                <h3>Quality Check</h3>
+                <p>Thorough inspection to ensure perfection</p>
+              </div>
+            </div>
+            <div className="process-step">
+              <div className="step-number">5</div>
+              <div className="step-content">
+                <h3>Delivery</h3>
+                <p>Final presentation and customer satisfaction guarantee</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className={`services-testimonials ${isLoaded ? 'loaded' : ''}`}>
+        <div className="testimonials-container">
+          <div className="testimonials-header">
+            <h2>Client Testimonials</h2>
+            <p>What our valued clients say about our premium services</p>
+          </div>
+          <div className="testimonials-grid">
+            <div className="testimonial-card">
+              <div className="testimonial-content">
+                <p>"Exceptional service! My car looks better than when I bought it. The attention to detail is unmatched."</p>
+              </div>
+              <div className="testimonial-author">
+                <div className="author-avatar">JD</div>
+                <div className="author-info">
+                  <h4>John Davidson</h4>
+                  <span>Porsche 911 Owner</span>
+                </div>
+              </div>
+            </div>
+            <div className="testimonial-card">
+              <div className="testimonial-content">
+                <p>"Professional, reliable, and outstanding results. They transformed my BMW's interior completely."</p>
+              </div>
+              <div className="testimonial-author">
+                <div className="author-avatar">SC</div>
+                <div className="author-info">
+                  <h4>Sarah Chen</h4>
+                  <span>BMW M4 Owner</span>
+                </div>
+              </div>
+            </div>
+            <div className="testimonial-card">
+              <div className="testimonial-content">
+                <p>"The ceramic coating they applied has protected my Mercedes perfectly. Worth every penny!"</p>
+              </div>
+              <div className="testimonial-author">
+                <div className="author-avatar">MR</div>
+                <div className="author-info">
+                  <h4>Michael Roberts</h4>
+                  <span>Mercedes AMG Owner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Service Image Gallery with Loading Effects */}
+      <section className={`service-image-gallery ${isLoaded ? 'loaded' : ''}`}>
+        <div className="gallery-header">
+          <h2>Our Service Gallery</h2>
+          <p>Explore our premium services and transformations</p>
+        </div>
+        <div className="gallery-grid">
+          {CAROUSEL_SERVICES.map((service, index) => (
+            <div 
+              key={service.id} 
+              className="gallery-item"
+              style={{ '--delay': `${index * 0.15}s` }}
+            >
+              <div className="gallery-image-wrapper">
+                <div className="gallery-shimmer" />
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="gallery-image"
+                  loading="lazy"
+                  onLoad={(e) => {
+                    e.target.classList.add('loaded')
+                  }}
+                  onError={(e) => {
+                    e.target.src = '/ShineService.jpg'
+                    e.target.classList.add('loaded')
+                  }}
+                />
+                <div className="gallery-image-overlay">
+                  <span className="gallery-tag">{service.tag}</span>
+                </div>
+              </div>
+              <div className="gallery-content">
+                <h3 className="gallery-title">{service.title}</h3>
+                <p className="gallery-description">{service.description}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     </main>
