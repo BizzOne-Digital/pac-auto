@@ -3,6 +3,50 @@ import { Link } from 'react-router-dom'
 import { FiClock, FiUsers, FiTool, FiCalendar } from 'react-icons/fi'
 import './Home.css'
 import services from '../data/services'
+import Reviews from '../components/Reviews'
+import BeforeAfterSection from '../components/BeforeAfterSection'
+
+// Hook for scroll-triggered animations
+function useScrollAnimation(threshold = 0.2) {
+  const ref = useRef(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold }
+    )
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [threshold])
+
+  return { ref, isVisible }
+}
+
+// Animated service card component (outside Home to maintain hook consistency)
+function AnimatedServiceCard({ service, direction, delay }) {
+  const { ref, isVisible } = useScrollAnimation(0.15)
+  return (
+    <article
+      ref={ref}
+      className={`service-card ${direction} ${isVisible ? 'animate-in' : ''}`}
+      style={{ animationDelay: delay }}
+    >
+      <div className="service-image-wrap">
+        <img src={service.image} alt={service.title} className="service-image" />
+      </div>
+      <div className="service-body">
+        <h4>{service.title}</h4>
+        <p>{service.description}</p>
+      </div>
+    </article>
+  )
+}
 
 const heroImages = ['/HomePic1.jpg', '/HomePic2.jpg', '/HomePic3.jpg']
 
@@ -99,6 +143,9 @@ function Home() {
 
   const previewServices = services.slice(0, 3)
 
+  // Animation directions for each card
+  const slideDirections = ['slide-left', 'slide-up', 'slide-right']
+
   return (
     <>
       <section className="hero-section">
@@ -139,16 +186,13 @@ function Home() {
           </header>
 
           <div className="services-grid">
-            {previewServices.map((service) => (
-              <article className="service-card" key={service.id}>
-                <div className="service-image-wrap">
-                  <img src={service.image} alt={service.title} className="service-image" />
-                </div>
-                <div className="service-body">
-                  <h4>{service.title}</h4>
-                  <p>{service.description}</p>
-                </div>
-              </article>
+            {previewServices.map((service, index) => (
+              <AnimatedServiceCard
+                key={service.id}
+                service={service}
+                direction={slideDirections[index % slideDirections.length]}
+                delay={`${index * 150}ms`}
+              />
             ))}
           </div>
 
@@ -263,6 +307,8 @@ function Home() {
       </section>
 
       <StatsSection />
+      <BeforeAfterSection />
+      <Reviews />
     </>
   )
 }

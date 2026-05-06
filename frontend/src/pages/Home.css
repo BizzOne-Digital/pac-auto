@@ -210,6 +210,36 @@
   transform: scale(1.06);
 }
 
+/* Scroll-triggered slide animations for service cards */
+.service-card.slide-left,
+.service-card.slide-up,
+.service-card.slide-right {
+  opacity: 0;
+}
+
+.service-card.slide-left {
+  transform: translateX(-80px);
+}
+
+.service-card.slide-up {
+  transform: translateY(80px);
+}
+
+.service-card.slide-right {
+  transform: translateX(80px);
+}
+
+.service-card.animate-in {
+  animation: slideIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
 @media (max-width: 1024px) {
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

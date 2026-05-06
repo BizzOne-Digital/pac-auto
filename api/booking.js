@@ -93,7 +93,7 @@ module.exports = async function handler(req, res) {
     console.error('Create booking error:', error.message)
     return res.status(500).json({
       success: false,
-      message: 'Internal server error',
+      message: `Error: ${error.message}`,
     })
   }
 }
