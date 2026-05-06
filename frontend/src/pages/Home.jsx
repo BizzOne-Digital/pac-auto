@@ -293,7 +293,7 @@ function Home() {
             <h2 className="luxury-title">Want your car to shine like new again?</h2>
             <p className="luxury-subtitle">Experience premium detailing services that bring back the showroom shine</p>
             <div className="luxury-buttons">
-              <button className="luxury-btn primary-luxury-btn">
+              <Link to="/mobile-detailing" className="luxury-btn primary-luxury-btn">
                 <span className="luxury-btn-content">
                   <span>Book Now</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -301,8 +301,8 @@ function Home() {
                   </svg>
                 </span>
                 <div className="luxury-btn-glow" />
-              </button>
-              <button className="luxury-btn secondary-luxury-btn">
+              </Link>
+              <Link to="/contact" className="luxury-btn secondary-luxury-btn">
                 <span className="luxury-btn-content">
                   <span>Make Appointment</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -311,7 +311,7 @@ function Home() {
                   </svg>
                 </span>
                 <div className="luxury-btn-glow" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
