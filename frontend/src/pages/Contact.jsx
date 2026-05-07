@@ -36,11 +36,25 @@ function Contact() {
     setSubmitError(false)
     
     try {
-      // Simulate form submission (EmailJS will be added later)
-      await new Promise(resolve => setTimeout(resolve, 2000))
+      // EmailJS configuration - Replace with your actual credentials
+      const serviceID = 'YOUR_SERVICE_ID'
+      const templateID = 'YOUR_TEMPLATE_ID'
+      const publicKey = 'YOUR_PUBLIC_KEY'
+
+      await emailjs.send(
+        serviceID,
+        templateID,
+        {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message
+        },
+        publicKey
+      )
       
       setIsSubmitted(true)
-      setSubmitMessage('Message Sent Successfully! (EmailJS integration coming soon)')
+      setSubmitMessage('Message Sent Successfully!')
       setSubmitError(false)
       
       // Reset form after 3 seconds
@@ -150,7 +164,17 @@ function Contact() {
                 <p>Fill out the form below and we'll get back to you soon</p>
               </div>
 
-              <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
+              <form
+                ref={formRef}
+                action="https://formspree.io/f/xvzlqenw"
+                method="POST"
+                className="contact-form"
+              >
+                {/* Hidden fields for professional email template */}
+                <input type="hidden" name="_subject" value="New Contact Form Submission - Phantom Auto Centre" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_replyto" value="{{email}}" />
+                
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="name">
@@ -161,8 +185,6 @@ function Contact() {
                       type="text"
                       id="name"
                       name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
                       className="form-input"
                       placeholder="Your full name"
                       required
@@ -177,8 +199,6 @@ function Contact() {
                       type="email"
                       id="email"
                       name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
                       className="form-input"
                       placeholder="your.email@example.com"
                       required
@@ -195,11 +215,30 @@ function Contact() {
                     type="tel"
                     id="phone"
                     name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
                     className="form-input"
                     placeholder="(555) 123-4567"
                   />
+                </div>
+
+                <div className="form-group full-width">
+                  <label htmlFor="service_type">
+                    Service Type
+                  </label>
+                  <select
+                    id="service_type"
+                    name="service_type"
+                    className="form-input"
+                    required
+                  >
+                    <option value="">Select a service...</option>
+                    <option value="Car Detailing">Car Detailing</option>
+                    <option value="Mobile Detailing">Mobile Detailing</option>
+                    <option value="Paint Protection">Paint Protection</option>
+                    <option value="Ceramic Coating">Ceramic Coating</option>
+                    <option value="Vehicle Customization">Vehicle Customization</option>
+                    <option value="Mechanical Services">Mechanical Services</option>
+                    <option value="Other">Other</option>
+                  </select>
                 </div>
 
                 <div className="form-group full-width">
@@ -210,43 +249,16 @@ function Contact() {
                   <textarea
                     id="message"
                     name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
                     className="form-textarea"
                     placeholder="Tell us about your automotive needs..."
                     required
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className={`submit-btn ${isSubmitting ? 'submitting' : ''} ${isSubmitted ? 'submitted' : ''}`}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="spinner" />
-                      Sending...
-                    </>
-                  ) : isSubmitted ? (
-                    <>
-                      <FiSend />
-                      Message Sent!
-                    </>
-                  ) : (
-                    <>
-                      <FiSend />
-                      Send Message
-                    </>
-                  )}
+                <button type="submit" className="submit-btn">
+                  <FiSend />
+                  Send Message
                 </button>
-                
-                {/* Feedback Message */}
-                {submitMessage && (
-                  <div className={`submit-feedback ${submitError ? 'error' : 'success'}`}>
-                    {submitMessage}
-                  </div>
-                )}
               </form>
             </div>
           </div>

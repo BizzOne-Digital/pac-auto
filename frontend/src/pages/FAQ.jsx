@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { FiPlus, FiMinus, FiHelpCircle, FiClock, FiMapPin, FiDroplet, FiTool, FiShield, FiCalendar } from 'react-icons/fi'
 import './FAQ.css'
 
@@ -248,12 +249,12 @@ function FAQ() {
             <h2>Still have questions?</h2>
             <p>Our team is here to help you with any inquiries about our services</p>
             <div className="cta-buttons">
-              <a href="/contact" className="cta-btn primary">
+              <Link to="/contact" className="cta-btn primary">
                 Contact Us
-              </a>
-              <a href="/mobile-detailing" className="cta-btn secondary">
+              </Link>
+              <Link to="/mobile-detailing" className="cta-btn secondary">
                 Book Service
-              </a>
+              </Link>
             </div>
           </div>
         </div>
