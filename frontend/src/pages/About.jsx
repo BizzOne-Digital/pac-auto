@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FiMapPin, FiPhone, FiMail, FiClock, FiAward, FiUsers, FiTarget, FiEye, FiCheckCircle } from 'react-icons/fi'
 import './About.css'
+import './Services.css'
 
 // Hook for scroll-triggered animations
 function useScrollAnimation(threshold = 0.2) {
@@ -234,6 +235,53 @@ function About() {
       </section>
 
       
+      {/* Premium Process Section */}
+      <section className="services-process loaded">
+        <div className="process-container">
+          <div className="process-header">
+            <h2>Our Premium Process</h2>
+            <p>Every service follows our meticulous 5-step process for perfection</p>
+          </div>
+          <div className="process-timeline">
+            <div className="process-step">
+              <div className="step-number">1</div>
+              <div className="step-content">
+                <h3>Consultation</h3>
+                <p>Personalized assessment of your vehicle's needs</p>
+              </div>
+            </div>
+            <div className="process-step">
+              <div className="step-number">2</div>
+              <div className="step-content">
+                <h3>Preparation</h3>
+                <p>Careful preparation and protection of all surfaces</p>
+              </div>
+            </div>
+            <div className="process-step">
+              <div className="step-number">3</div>
+              <div className="step-content">
+                <h3>Execution</h3>
+                <p>Precision application of premium products and techniques</p>
+              </div>
+            </div>
+            <div className="process-step">
+              <div className="step-number">4</div>
+              <div className="step-content">
+                <h3>Quality Check</h3>
+                <p>Thorough inspection to ensure perfection</p>
+              </div>
+            </div>
+            <div className="process-step">
+              <div className="step-number">5</div>
+              <div className="step-content">
+                <h3>Delivery</h3>
+                <p>Final presentation and customer satisfaction guarantee</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Contact CTA Section */}
       <section className="about-cta">
         <div className="about-cta__container">

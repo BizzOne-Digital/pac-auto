@@ -50,11 +50,31 @@ function Footer() {
           <section className="lux-footer__col" aria-label="Services list">
             <div className="lux-footer__title">Services</div>
             <ul className="lux-footer__list">
-              <li className="lux-footer__muted">Tires</li>
-              <li className="lux-footer__muted">Brakes</li>
-              <li className="lux-footer__muted">Oil Change</li>
-              <li className="lux-footer__muted">Ceramic Coating</li>
-              <li className="lux-footer__muted">Vinyl Wrap</li>
+              <li>
+                <Link className="lux-footer__link" to="/services#tires">
+                  <FiArrowUpRight aria-hidden="true" /> Tires
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services#brakes">
+                  <FiArrowUpRight aria-hidden="true" /> Brakes
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services#oil-change">
+                  <FiArrowUpRight aria-hidden="true" /> Oil Change
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services#ceramic-coating">
+                  <FiArrowUpRight aria-hidden="true" /> Ceramic Coating
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services#vinyl-wrap">
+                  <FiArrowUpRight aria-hidden="true" /> Vinyl Wrap
+                </Link>
+              </li>
             </ul>
           </section>
 

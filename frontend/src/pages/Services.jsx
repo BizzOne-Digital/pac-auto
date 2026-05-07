@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { Link } from 'react-router-dom'
 import './Services.css'
 
 const CAROUSEL_SERVICES = [
   {
     id: 1,
     title: 'Premium Detailing',
-    description: 'Expert interior and exterior detailing for a showroom finish. Ceramic coating, paint correction, and luxury treatment.',
+    description: 'Complete automotive detailing with paint correction, ceramic coating, and showroom-quality finish for lasting protection.',
     image: '/Serive1.jpg',
     tag: 'Most Popular',
     features: ['Ceramic Coating', 'Paint Correction', 'Interior Deep Clean', 'Leather Treatment']
@@ -13,42 +14,42 @@ const CAROUSEL_SERVICES = [
   {
     id: 2,
     title: 'Engine Diagnostics',
-    description: 'Advanced computer diagnostics and engine tuning. Keep your vehicle performing at peak efficiency.',
+    description: 'Advanced engine diagnostics with OBD-II scanners and detailed performance reports for optimal vehicle performance.',
     image: '/serivce2.jpg',
     tag: 'Expert Service',
     features: ['ECU Tuning', 'Performance Analysis', 'Fault Detection', 'Fuel System Check']
   },
   {
     id: 3,
-    title: 'Brake Systems',
-    description: 'Complete brake inspection, pad replacement, and rotor resurfacing. Safety is our priority.',
-    image: '/service3.jpg',
-    tag: 'Safety First',
-    features: ['Brake Inspection', 'Pad Replacement', 'Rotor Resurfacing', 'Fluid Flush']
-  },
-  {
-    id: 4,
-    title: 'Luxury Upgrades',
-    description: 'Custom modifications, ambient lighting, starlight roofs, and premium accessory installations.',
-    image: '/service4.jpg',
-    tag: 'Premium',
-    features: ['Custom Lighting', 'Starlight Roofs', 'Audio Systems', 'Interior Styling']
-  },
-  {
-    id: 5,
     title: 'Performance Tuning',
-    description: 'Professional performance enhancement with dyno testing and custom ECU mapping.',
+    description: 'Professional performance enhancement with custom ECU mapping and dyno testing for maximum power gains.',
     image: '/ShineService.jpg',
     tag: 'High Performance',
     features: ['Dyno Testing', 'ECU Mapping', 'Exhaust Systems', 'Suspension Setup']
   },
   {
-    id: 6,
+    id: 4,
     title: 'Protection Packages',
-    description: 'Paint protection film, ceramic coatings, and environmental protection solutions.',
+    description: 'Complete vehicle protection with PPF, ceramic coating, and window tinting for long-term durability.',
     image: '/paint protection film glossy car surface close up.jpg',
     tag: 'Protection',
     features: ['PPF Installation', 'Ceramic Coating', 'Window Tinting', 'Undercoating']
+  },
+  {
+    id: 5,
+    title: 'Headlight Restoration',
+    description: 'Professional headlight restoration to remove oxidation and improve nighttime visibility and safety.',
+    image: '/head light restoration before after view.jpg',
+    tag: 'Restoration',
+    features: ['Oxidation Removal', 'Clarity Restoration', 'UV Protection', 'Night Vision Improvement']
+  },
+  {
+    id: 6,
+    title: 'Brake System Service',
+    description: 'Complete brake service with inspection, pad replacement, and fluid flush for optimal stopping power.',
+    image: '/BrakeSysytemService.jpg',
+    tag: 'Safety Critical',
+    features: ['Complete Inspection', 'Pad & Rotor Service', 'Fluid Flush', 'Performance Testing']
   },
 ]
 
@@ -215,12 +216,7 @@ function Services() {
                       />
                       {/* Tag Badge */}
                       <span className="service-tag">{service.tag}</span>
-                      {/* Description Overlay */}
-                      <div className="service-overlay-description">
-                        <h3>{service.title}</h3>
-                        <p>{service.description}</p>
-                      </div>
-                    </div>
+                                          </div>
 
                     {/* Content */}
                     <div className="service-content">
@@ -239,13 +235,13 @@ function Services() {
                         ))}
                       </div>
                       
-                      <button className="service-cta">
+                      <Link to="/mobile-detailing" className="service-cta">
                         <span>Book Now</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <line x1="5" y1="12" x2="19" y2="12" />
                           <polyline points="12 5 19 12 12 19" />
                         </svg>
-                      </button>
+                      </Link>
                     </div>
 
                     {/* Glow Effect */}
@@ -330,50 +326,102 @@ function Services() {
           </div>
         </div>
       </section>
-
-      {/* Premium Process Section */}
-      <section className={`services-process ${isLoaded ? 'loaded' : ''}`}>
-        <div className="process-container">
-          <div className="process-header">
-            <h2>Our Premium Process</h2>
-            <p>Every service follows our meticulous 5-step process for perfection</p>
+      {/* Service Image Gallery with Loading Effects */}
+      <section className={`service-image-gallery ${isLoaded ? 'loaded' : ''}`}>
+        <div className="gallery-header">
+          <h2>Our Service Gallery</h2>
+          <p>Explore our premium services and transformations</p>
+        </div>
+        <div className="service-gallery-grid">
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/WashService.jpg" alt="Car Wash Service" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Professional car washing with premium foam and hand dry</p>
           </div>
-          <div className="process-timeline">
-            <div className="process-step">
-              <div className="step-number">1</div>
-              <div className="step-content">
-                <h3>Consultation</h3>
-                <p>Personalized assessment of your vehicle's needs</p>
-              </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/VehicleInspectionService.jpg" alt="Vehicle Inspection" className="service-gallery-image" />
             </div>
-            <div className="process-step">
-              <div className="step-number">2</div>
-              <div className="step-content">
-                <h3>Preparation</h3>
-                <p>Careful preparation and protection of all surfaces</p>
-              </div>
+            <p className="service-gallery-description">Comprehensive vehicle inspection and diagnostics</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/TyreService.jpg" alt="Tyre Service" className="service-gallery-image" />
             </div>
-            <div className="process-step">
-              <div className="step-number">3</div>
-              <div className="step-content">
-                <h3>Execution</h3>
-                <p>Precision application of premium products and techniques</p>
-              </div>
+            <p className="service-gallery-description">Expert tyre fitting, balancing and alignment services</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/ShineService.jpg" alt="Shine Service" className="service-gallery-image" />
             </div>
-            <div className="process-step">
-              <div className="step-number">4</div>
-              <div className="step-content">
-                <h3>Quality Check</h3>
-                <p>Thorough inspection to ensure perfection</p>
-              </div>
+            <p className="service-gallery-description">Premium polishing for showroom shine finish</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/service4.jpg" alt="Service 4" className="service-gallery-image" />
             </div>
-            <div className="process-step">
-              <div className="step-number">5</div>
-              <div className="step-content">
-                <h3>Delivery</h3>
-                <p>Final presentation and customer satisfaction guarantee</p>
-              </div>
+            <p className="service-gallery-description">Complete interior and exterior detailing package</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/service3.jpg" alt="Service 3" className="service-gallery-image" />
             </div>
+            <p className="service-gallery-description">Advanced paint protection and ceramic coating</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/Serive1.jpg" alt="Service 1" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Luxury car detailing with precision care</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/BrakeSysytemService.jpg" alt="Brake System Service" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Professional brake system inspection and service</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/dieselService.jpg" alt="Diesel Service" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Specialized diesel engine maintenance and repair</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/EngineService.jpg" alt="Engine Service" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Complete engine diagnostics and performance tuning</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/head light restoration before after view.jpg" alt="Headlight Restoration" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Headlight restoration for improved visibility</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/Head light Restoration.jpg" alt="Headlight Service" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Professional headlight cleaning and polishing</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/Interior deep cleaning.jpg" alt="Interior Cleaning" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Deep interior cleaning and sanitization service</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/mobile car detailing driveway luxury car wash foam.jpg" alt="Mobile Detailing" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Mobile detailing service at your location</p>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/Nut & Bolt Servic.jpg" alt="Nut and Bolt Service" className="service-gallery-image" />
+            </div>
+            <p className="service-gallery-description">Comprehensive nut and bolt inspection service</p>
           </div>
         </div>
       </section>
@@ -423,47 +471,6 @@ function Services() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Service Image Gallery with Loading Effects */}
-      <section className={`service-image-gallery ${isLoaded ? 'loaded' : ''}`}>
-        <div className="gallery-header">
-          <h2>Our Service Gallery</h2>
-          <p>Explore our premium services and transformations</p>
-        </div>
-        <div className="gallery-grid">
-          {CAROUSEL_SERVICES.map((service, index) => (
-            <div 
-              key={service.id} 
-              className="gallery-item"
-              style={{ '--delay': `${index * 0.15}s` }}
-            >
-              <div className="gallery-image-wrapper">
-                <div className="gallery-shimmer" />
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="gallery-image"
-                  loading="lazy"
-                  onLoad={(e) => {
-                    e.target.classList.add('loaded')
-                  }}
-                  onError={(e) => {
-                    e.target.src = '/ShineService.jpg'
-                    e.target.classList.add('loaded')
-                  }}
-                />
-                <div className="gallery-image-overlay">
-                  <span className="gallery-tag">{service.tag}</span>
-                </div>
-              </div>
-              <div className="gallery-content">
-                <h3 className="gallery-title">{service.title}</h3>
-                <p className="gallery-description">{service.description}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
     </main>

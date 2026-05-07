@@ -312,6 +312,16 @@
   color: rgba(255, 255, 255, 0.5);
 }
 
+/* Select Dropdown Options Styling */
+select.form-input option {
+  background: #000000;
+  color: #ffffff;
+}
+
+select.form-input option:hover {
+  background: #1a1a1a;
+}
+
 .form-textarea {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.2);

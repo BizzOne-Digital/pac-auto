@@ -13,7 +13,8 @@ function Navbar() {
     <nav className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Primary navigation">
       <div className="site-nav-top">
         <Link to="/" className="site-logo">
-          PHANTOM AUTO CENTER
+          <img src="/navbar-logo.png" alt="Phantom Auto Center" className="logo-img" />
+          <span className="logo-text">Phantom Auto Center</span>
         </Link>
 
         <div className="nav-actions">
@@ -38,7 +39,7 @@ function Navbar() {
         <Link to="/services">Services</Link>
         <Link to="/customizations">Customizations</Link>
         <Link to="/faq">FAQ</Link>
-        <Link to="/mobile-detailing">Book Now</Link>
+        <Link to="/mobile-detailing" className="nav-book-btn">Book Now</Link>
         <Link to="/contact">Contact</Link>
       </div>
     </nav>

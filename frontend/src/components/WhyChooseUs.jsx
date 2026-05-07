@@ -110,7 +110,7 @@ function WhyChooseUs() {
           <div className="premium-why-choose-visual">
             <div className="premium-image-wrapper">
               <img 
-                src="/ChooseUs.jpg" 
+                src="/AboutUs.jpg" 
                 alt="Premium Car Detailing" 
                 className="premium-why-choose-image"
               />

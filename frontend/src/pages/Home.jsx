@@ -12,7 +12,7 @@ const ALL_SERVICES = [
   {
     id: 1,
     title: 'Premium Detailing',
-    description: 'Expert interior and exterior detailing for a showroom finish. Ceramic coating, paint correction, and luxury treatment.',
+    description: 'Complete automotive detailing with paint correction, ceramic coating, and showroom-quality finish for lasting protection.',
     image: '/Serive1.jpg',
     tag: 'Most Popular',
     features: ['Ceramic Coating', 'Paint Correction', 'Interior Deep Clean', 'Leather Treatment']
@@ -20,42 +20,42 @@ const ALL_SERVICES = [
   {
     id: 2,
     title: 'Engine Diagnostics',
-    description: 'Advanced computer diagnostics and engine tuning. Keep your vehicle performing at peak efficiency.',
+    description: 'Advanced engine diagnostics with OBD-II scanners and detailed performance reports for optimal vehicle performance.',
     image: '/serivce2.jpg',
     tag: 'Expert Service',
     features: ['ECU Tuning', 'Performance Analysis', 'Fault Detection', 'Fuel System Check']
   },
   {
     id: 3,
-    title: 'Brake Systems',
-    description: 'Complete brake inspection, pad replacement, and rotor resurfacing. Safety is our priority.',
-    image: '/service3.jpg',
-    tag: 'Safety First',
-    features: ['Brake Inspection', 'Pad Replacement', 'Rotor Resurfacing', 'Fluid Flush']
-  },
-  {
-    id: 4,
-    title: 'Luxury Upgrades',
-    description: 'Custom modifications, ambient lighting, starlight roofs, and premium accessory installations.',
-    image: '/service4.jpg',
-    tag: 'Premium',
-    features: ['Custom Lighting', 'Starlight Roofs', 'Audio Systems', 'Interior Styling']
-  },
-  {
-    id: 5,
     title: 'Performance Tuning',
-    description: 'Professional performance enhancement with dyno testing and custom ECU mapping.',
+    description: 'Professional performance enhancement with custom ECU mapping and dyno testing for maximum power gains.',
     image: '/ShineService.jpg',
     tag: 'High Performance',
     features: ['Dyno Testing', 'ECU Mapping', 'Exhaust Systems', 'Suspension Setup']
   },
   {
-    id: 6,
+    id: 4,
     title: 'Protection Packages',
-    description: 'Paint protection film, ceramic coatings, and environmental protection solutions.',
+    description: 'Complete vehicle protection with PPF, ceramic coating, and window tinting for long-term durability.',
     image: '/paint protection film glossy car surface close up.jpg',
     tag: 'Protection',
     features: ['PPF Installation', 'Ceramic Coating', 'Window Tinting', 'Undercoating']
+  },
+  {
+    id: 5,
+    title: 'Headlight Restoration',
+    description: 'Professional headlight restoration to remove oxidation and improve nighttime visibility and safety.',
+    image: '/head light restoration before after view.jpg',
+    tag: 'Restoration',
+    features: ['Oxidation Removal', 'Clarity Restoration', 'UV Protection', 'Night Vision Improvement']
+  },
+  {
+    id: 6,
+    title: 'Brake System Service',
+    description: 'Complete brake service with inspection, pad replacement, and fluid flush for optimal stopping power.',
+    image: '/BrakeSysytemService.jpg',
+    tag: 'Safety Critical',
+    features: ['Complete Inspection', 'Pad & Rotor Service', 'Fluid Flush', 'Performance Testing']
   },
 ]
 import Reviews from '../components/Reviews'
@@ -292,33 +292,7 @@ function Home() {
   return (
     <>
       <section className="hero-section">
-        {/* Premium Side Elements */}
-        <div className="hero-side-elements">
-          <div className="hero-side-element hero-side-left">
-            <div className="side-element-content">
-              <div className="side-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                  <path d="M2 17l10 5 10-5" />
-                  <path d="M2 12l10 5 10-5" />
-                </svg>
-              </div>
-              <span>Premium Quality</span>
-            </div>
-          </div>
-          <div className="hero-side-element hero-side-right">
-            <div className="side-element-content">
-              <div className="side-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </div>
-              <span>Fast Service</span>
-            </div>
-          </div>
-        </div>
-
+        
         {/* Enhanced Hero Slider */}
         <div className="hero-slider" aria-hidden="true">
           {heroImages.map((image, index) => (
@@ -444,10 +418,10 @@ function Home() {
                         className="service-image-luxury"
                       />
                       <span className="service-tag">{service.tag}</span>
-                      <div className="service-overlay">
-                        <h3>{service.title}</h3>
-                        <p>{service.description}</p>
-                      </div>
+                    </div>
+                    <div className="service-content-premium">
+                      <h3>{service.title}</h3>
+                      <p>{service.description}</p>
                     </div>
                   </div>
                 </div>
@@ -576,20 +550,7 @@ function Home() {
                   }}
                 />
                 
-                <div className="gallery-overlay-cinematic">
-                  <div className="overlay-content">
-                    <h3 className="overlay-title">{item.title}</h3>
-                    <p className="overlay-description">{item.description}</p>
-                    <div className="overlay-action">
-                      <span>View Details</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                
+                                
                 <div className="gallery-frame-border" />
                 <div className="gallery-corner-decoration gallery-corner-tl" />
                 <div className="gallery-corner-decoration gallery-corner-tr" />
@@ -706,7 +667,7 @@ function Home() {
       <section className="luxury-appointment-section">
         <div className="luxury-appointment-container">
           <div className="luxury-appointment-content">
-            <h2 className="luxury-title">Want your car to shine like new again?</h2>
+            <h2 className="luxury-title">Want Your Car to Shine Like New Again?</h2>
             <p className="luxury-subtitle">Experience premium detailing services that bring back the showroom shine</p>
             <div className="luxury-buttons">
               <Link to="/mobile-detailing" className="luxury-btn primary-luxury-btn">
