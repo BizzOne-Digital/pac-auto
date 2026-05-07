@@ -1,11 +1,23 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { FiClock, FiUsers, FiTool, FiCalendar } from 'react-icons/fi'
+import { FiClock, FiUsers, FiTool, FiCalendar, FiPhone, FiMail, FiMapPin, FiChevronRight, FiStar, FiShield, FiAward, FiCheckCircle, FiEye } from 'react-icons/fi'
 import './Home.css'
+import './HomeGallery.css'
 import services from '../data/services'
 import Reviews from '../components/Reviews'
 import BeforeAfterSection from '../components/BeforeAfterSection'
 import WhyChooseUs from '../components/WhyChooseUs'
+
+const galleryImages = [
+  "/HomePic1.jpg",
+  "/HomePic2.jpg", 
+  "/HomePic3.jpg",
+  "/HomePic4.jpg",
+  "/HomePic5.jpg",
+  "/HeroPic2.jpg",
+  "/HeroPic3.jpg",
+  "/After.jpg"
+]
 
 // Hook for scroll-triggered animations
 function useScrollAnimation(threshold = 0.2) {
@@ -132,6 +144,25 @@ function StatsSection() {
 function Home() {
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [imagesLoaded, setImagesLoaded] = useState(true)
+  const [activeGalleryImage, setActiveGalleryImage] = useState(null)
+  const [galleryVisible, setGalleryVisible] = useState(false)
+  const galleryRef = useRef(null)
+
+  useEffect(() => {
+    // Scroll detection for gallery animation
+    const handleScroll = () => {
+      const galleryElement = galleryRef.current
+      if (galleryElement) {
+        const rect = galleryElement.getBoundingClientRect()
+        const isGalleryVisible = rect.top < window.innerHeight && rect.bottom > 0
+        setGalleryVisible(isGalleryVisible)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     // Preload hero images
@@ -477,6 +508,40 @@ function Home() {
 
       <StatsSection />
       <BeforeAfterSection />
+      
+      {/* Gallery Section */}
+      <section className="home-gallery" ref={galleryRef}>
+        <div className="home-gallery__container">
+          <div className="gallery-grid">
+            {galleryImages.map((image, index) => (
+              <div 
+                key={index}
+                className={`gallery-item ${galleryVisible ? 'slide-in' : ''}`}
+                style={{ animationDelay: `${index * 0.1}s` }}
+                onClick={() => setActiveGalleryImage(image)}
+              >
+                <img src={image} alt={`Gallery ${index + 1}`} />
+                <div className="gallery-overlay">
+                  <FiEye className="gallery-icon" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      {activeGalleryImage && (
+        <div className="lightbox" onClick={() => setActiveGalleryImage(null)}>
+          <div className="lightbox-content">
+            <img src={activeGalleryImage} alt="Gallery" />
+            <button className="lightbox-close" onClick={() => setActiveGalleryImage(null)}>
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+      
       <Reviews />
     </>
   )
