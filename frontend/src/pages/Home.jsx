@@ -3,64 +3,13 @@ import { Link } from 'react-router-dom'
 import { FiClock, FiUsers, FiTool, FiCalendar, FiPhone, FiMail, FiMapPin, FiChevronRight, FiStar, FiShield, FiAward, FiCheckCircle, FiEye } from 'react-icons/fi'
 import './Home.css'
 import './HomeGallery.css'
-import '../components/ServicesSlider.css'
 import services from '../data/services'
 import customizations from '../data/customizations'
 
-// Import all services from Services page
-const ALL_SERVICES = [
-  {
-    id: 1,
-    title: 'Premium Detailing',
-    description: 'Complete automotive detailing with paint correction, ceramic coating, and showroom-quality finish for lasting protection.',
-    image: '/Serive1.jpg',
-    tag: 'Most Popular',
-    features: ['Ceramic Coating', 'Paint Correction', 'Interior Deep Clean', 'Leather Treatment']
-  },
-  {
-    id: 2,
-    title: 'Engine Diagnostics',
-    description: 'Advanced engine diagnostics with OBD-II scanners and detailed performance reports for optimal vehicle performance.',
-    image: '/serivce2.jpg',
-    tag: 'Expert Service',
-    features: ['ECU Tuning', 'Performance Analysis', 'Fault Detection', 'Fuel System Check']
-  },
-  {
-    id: 3,
-    title: 'Performance Tuning',
-    description: 'Professional performance enhancement with custom ECU mapping and dyno testing for maximum power gains.',
-    image: '/ShineService.jpg',
-    tag: 'High Performance',
-    features: ['Dyno Testing', 'ECU Mapping', 'Exhaust Systems', 'Suspension Setup']
-  },
-  {
-    id: 4,
-    title: 'Protection Packages',
-    description: 'Complete vehicle protection with PPF, ceramic coating, and window tinting for long-term durability.',
-    image: '/paint protection film glossy car surface close up.jpg',
-    tag: 'Protection',
-    features: ['PPF Installation', 'Ceramic Coating', 'Window Tinting', 'Undercoating']
-  },
-  {
-    id: 5,
-    title: 'Headlight Restoration',
-    description: 'Professional headlight restoration to remove oxidation and improve nighttime visibility and safety.',
-    image: '/head light restoration before after view.jpg',
-    tag: 'Restoration',
-    features: ['Oxidation Removal', 'Clarity Restoration', 'UV Protection', 'Night Vision Improvement']
-  },
-  {
-    id: 6,
-    title: 'Brake System Service',
-    description: 'Complete brake service with inspection, pad replacement, and fluid flush for optimal stopping power.',
-    image: '/BrakeSysytemService.jpg',
-    tag: 'Safety Critical',
-    features: ['Complete Inspection', 'Pad & Rotor Service', 'Fluid Flush', 'Performance Testing']
-  },
-]
 import Reviews from '../components/Reviews'
 import BeforeAfterSection from '../components/BeforeAfterSection'
 import WhyChooseUs from '../components/WhyChooseUs'
+import HomeServicesSection from '../components/HomeServicesSection'
 
 const galleryImages = [
   "/HomePic1.jpg",
@@ -91,28 +40,6 @@ function useScrollAnimation(threshold = 0.2) {
     if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
   }, [threshold])
-
-  return { ref, isVisible }
-}
-
-// Hook for services section animation
-function useServicesAnimation() {
-  const ref = useRef(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
 
   return { ref, isVisible }
 }
@@ -224,7 +151,6 @@ function Home() {
   const [galleryVisible, setGalleryVisible] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false)
   const galleryRef = useRef(null)
-  const { ref: servicesRef, isVisible: servicesVisible } = useServicesAnimation()
 
   // Page load animations for customization gallery
   useEffect(() => {
@@ -393,45 +319,10 @@ function Home() {
         </div>
       </section>
 
+      <HomeServicesSection />
+
       {/* Luxury Appointment Section */}
       
-      <section className="home-services-preview" aria-label="Service preview">
-        <div className="home-services-preview__inner">
-          <header className="home-services-preview__head">
-            <h2>Our Premium Services</h2>
-            <p>Mechanical services crafted for performance and peace of mind.</p>
-          </header>
-
-          <div className="services-slider" ref={servicesRef}>
-            <div className={`services-slider-track ${servicesVisible ? 'slide-in' : ''}`}>
-              {ALL_SERVICES.map((service, index) => (
-                <div 
-                  key={service.id} 
-                  className={`service-slide ${servicesVisible ? 'slide-in' : ''}`}
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <div className="service-card-luxury">
-                    <div className="service-image-container">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="service-image-luxury"
-                      />
-                      <span className="service-tag">{service.tag}</span>
-                    </div>
-                    <div className="service-content-premium">
-                      <h3>{service.title}</h3>
-                      <p>{service.description}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-                  </div>
-      </section>
-
       <section className="booking-cta" aria-label="Book mobile detailing">
         <div className="booking-cta__inner">
           <div className="booking-cta__left">
