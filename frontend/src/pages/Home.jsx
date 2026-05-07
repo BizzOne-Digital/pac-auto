@@ -3,7 +3,61 @@ import { Link } from 'react-router-dom'
 import { FiClock, FiUsers, FiTool, FiCalendar, FiPhone, FiMail, FiMapPin, FiChevronRight, FiStar, FiShield, FiAward, FiCheckCircle, FiEye } from 'react-icons/fi'
 import './Home.css'
 import './HomeGallery.css'
+import '../components/ServicesSlider.css'
 import services from '../data/services'
+import customizations from '../data/customizations'
+
+// Import all services from Services page
+const ALL_SERVICES = [
+  {
+    id: 1,
+    title: 'Premium Detailing',
+    description: 'Expert interior and exterior detailing for a showroom finish. Ceramic coating, paint correction, and luxury treatment.',
+    image: '/Serive1.jpg',
+    tag: 'Most Popular',
+    features: ['Ceramic Coating', 'Paint Correction', 'Interior Deep Clean', 'Leather Treatment']
+  },
+  {
+    id: 2,
+    title: 'Engine Diagnostics',
+    description: 'Advanced computer diagnostics and engine tuning. Keep your vehicle performing at peak efficiency.',
+    image: '/serivce2.jpg',
+    tag: 'Expert Service',
+    features: ['ECU Tuning', 'Performance Analysis', 'Fault Detection', 'Fuel System Check']
+  },
+  {
+    id: 3,
+    title: 'Brake Systems',
+    description: 'Complete brake inspection, pad replacement, and rotor resurfacing. Safety is our priority.',
+    image: '/service3.jpg',
+    tag: 'Safety First',
+    features: ['Brake Inspection', 'Pad Replacement', 'Rotor Resurfacing', 'Fluid Flush']
+  },
+  {
+    id: 4,
+    title: 'Luxury Upgrades',
+    description: 'Custom modifications, ambient lighting, starlight roofs, and premium accessory installations.',
+    image: '/service4.jpg',
+    tag: 'Premium',
+    features: ['Custom Lighting', 'Starlight Roofs', 'Audio Systems', 'Interior Styling']
+  },
+  {
+    id: 5,
+    title: 'Performance Tuning',
+    description: 'Professional performance enhancement with dyno testing and custom ECU mapping.',
+    image: '/ShineService.jpg',
+    tag: 'High Performance',
+    features: ['Dyno Testing', 'ECU Mapping', 'Exhaust Systems', 'Suspension Setup']
+  },
+  {
+    id: 6,
+    title: 'Protection Packages',
+    description: 'Paint protection film, ceramic coatings, and environmental protection solutions.',
+    image: '/paint protection film glossy car surface close up.jpg',
+    tag: 'Protection',
+    features: ['PPF Installation', 'Ceramic Coating', 'Window Tinting', 'Undercoating']
+  },
+]
 import Reviews from '../components/Reviews'
 import BeforeAfterSection from '../components/BeforeAfterSection'
 import WhyChooseUs from '../components/WhyChooseUs'
@@ -37,6 +91,28 @@ function useScrollAnimation(threshold = 0.2) {
     if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
   }, [threshold])
+
+  return { ref, isVisible }
+}
+
+// Hook for services section animation
+function useServicesAnimation() {
+  const ref = useRef(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.1 }
+    )
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
 
   return { ref, isVisible }
 }
@@ -146,7 +222,15 @@ function Home() {
   const [imagesLoaded, setImagesLoaded] = useState(true)
   const [activeGalleryImage, setActiveGalleryImage] = useState(null)
   const [galleryVisible, setGalleryVisible] = useState(false)
+  const [isLoaded, setIsLoaded] = useState(false)
   const galleryRef = useRef(null)
+  const { ref: servicesRef, isVisible: servicesVisible } = useServicesAnimation()
+
+  // Page load animations for customization gallery
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoaded(true), 100)
+    return () => clearTimeout(timer)
+  }, [])
 
   useEffect(() => {
     // Scroll detection for gallery animation
@@ -355,23 +439,34 @@ function Home() {
             <p>Mechanical services crafted for performance and peace of mind.</p>
           </header>
 
-          <div className="services-grid">
-            {previewServices.map((service, index) => (
-              <AnimatedServiceCard
-                key={service.id}
-                service={service}
-                direction={slideDirections[index % slideDirections.length]}
-                delay={`${index * 300}ms`}
-              />
-            ))}
+          <div className="services-slider" ref={servicesRef}>
+            <div className={`services-slider-track ${servicesVisible ? 'slide-in' : ''}`}>
+              {ALL_SERVICES.map((service, index) => (
+                <div 
+                  key={service.id} 
+                  className={`service-slide ${servicesVisible ? 'slide-in' : ''}`}
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="service-card-luxury">
+                    <div className="service-image-container">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="service-image-luxury"
+                      />
+                      <span className="service-tag">{service.tag}</span>
+                      <div className="service-overlay">
+                        <h3>{service.title}</h3>
+                        <p>{service.description}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="home-services-preview__foot">
-            <Link to="/services" className="home-services-preview__link">
-              View all services
-            </Link>
-          </div>
-        </div>
+                  </div>
       </section>
 
       <section className="booking-cta" aria-label="Book mobile detailing">
@@ -447,6 +542,80 @@ function Home() {
       </section>
 
       <WhyChooseUs />
+
+      {/* Customization Image Gallery with Unique Animations */}
+      <section className={`customization-gallery ${isLoaded ? 'loaded' : ''}`}>
+        <div className="gallery-header-cinematic">
+          <div className="header-badge">
+            <span className="badge-glow" />
+            <span>Gallery Showcase</span>
+          </div>
+          <h2 className="gallery-title-cinematic">Our Customization Portfolio</h2>
+          <p className="gallery-subtitle-cinematic">Explore our stunning transformations and premium upgrades</p>
+        </div>
+        
+        <div className="gallery-grid-cinematic">
+          {customizations.map((item, index) => (
+            <div 
+              key={item.id} 
+              className="gallery-item-cinematic"
+              style={{ '--item-index': index }}
+            >
+              <div className="gallery-frame">
+                <div className="gallery-shimmer-wrapper">
+                  <div className="gallery-shimmer-line" />
+                  <div className="gallery-shimmer-line" />
+                  <div className="gallery-shimmer-line" />
+                </div>
+                
+                <img
+                  src={item.image.replace(/ /g, '%20')}
+                  alt={item.title}
+                  className="gallery-image-cinematic"
+                  loading="lazy"
+                  style={{ '--image-delay': `${index * 0.15}s` }}
+                  onLoad={(e) => {
+                    setTimeout(() => {
+                      e.target.classList.add('loaded')
+                    }, index * 150)
+                  }}
+                  onError={(e) => {
+                    e.target.src = '/ShineService.jpg'
+                    setTimeout(() => {
+                      e.target.classList.add('loaded')
+                    }, index * 150)
+                  }}
+                />
+                
+                <div className="gallery-overlay-cinematic">
+                  <div className="overlay-content">
+                    <h3 className="overlay-title">{item.title}</h3>
+                    <p className="overlay-description">{item.description}</p>
+                    <div className="overlay-action">
+                      <span>View Details</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="gallery-frame-border" />
+                <div className="gallery-corner-decoration gallery-corner-tl" />
+                <div className="gallery-corner-decoration gallery-corner-tr" />
+                <div className="gallery-corner-decoration gallery-corner-bl" />
+                <div className="gallery-corner-decoration gallery-corner-br" />
+              </div>
+              
+              <div className="gallery-info">
+                <h3 className="gallery-item-title">{item.title}</h3>
+                <p className="gallery-item-description">{item.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Car Brand Logo Strip Slider */}
       <section className="brand-logo-strip">

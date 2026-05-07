@@ -1,0 +1,151 @@
+/* Services Grid Styles */
+.services-slider {
+  position: relative;
+  width: 100%;
+  padding: 40px 0;
+}
+
+.services-slider-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 0 20px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.services-slider-track.slide-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-slide {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.service-slide.slide-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card-luxury {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 350px;
+}
+
+.service-card-luxury:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.service-image-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.service-image-luxury {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.service-card-luxury:hover .service-image-luxury {
+  transform: scale(1.05);
+}
+
+.service-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-block;
+  background: rgba(128, 128, 128, 0.2);
+  color: #808080;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.service-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.service-card-luxury:hover .service-overlay {
+  transform: translateY(0);
+}
+
+.service-overlay h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.service-overlay p {
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .services-slider-track {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+  }
+  
+  .service-card-luxury {
+    height: 300px;
+  }
+  
+  .service-image-container {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-slider-track {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .service-card-luxury {
+    height: 280px;
+  }
+  
+  .service-image-container {
+    height: 180px;
+  }
+  
+  .service-overlay {
+    padding: 15px;
+  }
+  
+  .service-overlay h3 {
+    font-size: 1rem;
+  }
+  
+  .service-overlay p {
+    font-size: 0.85rem;
+  }
+}

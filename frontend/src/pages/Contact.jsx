@@ -166,7 +166,7 @@ function Contact() {
 
               <form
                 ref={formRef}
-                action="https://formspree.io/f/xvzlqenw"
+                action="https://formspree.io/f/xojrnqez"
                 method="POST"
                 className="contact-form"
               >

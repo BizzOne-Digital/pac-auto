@@ -117,11 +117,11 @@
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(255, 215, 0, 0.8) 20%,
-    rgba(255, 215, 0, 0.8) 80%,
+    rgba(128, 128, 128, 0.8) 20%,
+    rgba(128, 128, 128, 0.8) 80%,
     transparent 100%
   );
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 20px rgba(128, 128, 128, 0.5);
   transition: all 0.3s ease;
 }
 
@@ -131,7 +131,7 @@
   width: 50px;
   height: 50px;
   background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
-  border: 2px solid rgba(255, 215, 0, 0.6);
+  border: 2px solid rgba(128, 128, 128, 0.6);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -140,7 +140,7 @@
   box-shadow: 
     0 10px 40px rgba(0, 0, 0, 0.5),
     0 0 0 4px rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(255, 215, 0, 0.2);
+    0 0 30px rgba(128, 128, 128, 0.2);
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   pointer-events: auto;
   cursor: grab;
@@ -149,7 +149,7 @@
 .slider-knob svg {
   width: 14px;
   height: 14px;
-  color: #FFD700;
+  color: #808080;
   opacity: 0.8;
 }
 
@@ -157,7 +157,7 @@
 .slider-glow {
   position: absolute;
   inset: -10px;
-  background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(128, 128, 128, 0.3) 0%, transparent 70%);
   border-radius: 50%;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -167,11 +167,11 @@
 /* Hover States */
 .before-after-container:hover .slider-knob {
   transform: scale(1.1);
-  border-color: rgba(255, 215, 0, 0.9);
+  border-color: rgba(128, 128, 128, 0.9);
   box-shadow: 
     0 15px 50px rgba(0, 0, 0, 0.6),
     0 0 0 4px rgba(0, 0, 0, 0.3),
-    0 0 50px rgba(255, 215, 0, 0.4);
+    0 0 50px rgba(128, 128, 128, 0.4);
 }
 
 .before-after-container:hover .slider-glow {
@@ -180,18 +180,18 @@
 
 .before-after-container:hover .slider-line {
   width: 4px;
-  box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+  box-shadow: 0 0 30px rgba(128, 128, 128, 0.7);
 }
 
 /* Dragging States */
 .before-after-container.dragging .slider-knob {
   transform: scale(0.95);
   cursor: grabbing;
-  border-color: #FFD700;
+  border-color: #808080;
   box-shadow: 
     0 5px 30px rgba(0, 0, 0, 0.4),
     0 0 0 4px rgba(0, 0, 0, 0.3),
-    0 0 40px rgba(255, 215, 0, 0.6);
+    0 0 40px rgba(128, 128, 128, 0.6);
 }
 
 .before-after-container.dragging .slider-glow {
@@ -255,7 +255,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(128, 128, 128, 0.2), transparent);
 }
 
 .before-after-header {
@@ -265,9 +265,9 @@
 
 .before-after-badge {
   display: inline-block;
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.3);
-  color: #FFD700;
+  background: rgba(128, 128, 128, 0.1);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  color: #808080;
   padding: 8px 20px;
   border-radius: 30px;
   font-size: 0.75rem;

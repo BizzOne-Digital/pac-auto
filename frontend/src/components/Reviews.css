@@ -82,9 +82,9 @@
 
 .reviews-badge {
   display: inline-block;
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.3);
-  color: #FFD700;
+  background: rgba(128, 128, 128, 0.1);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  color: #808080;
   padding: 8px 20px;
   border-radius: 30px;
   font-size: 0.8rem;
@@ -150,7 +150,7 @@
   top: 20px;
   right: 25px;
   font-size: 4rem;
-  color: rgba(255, 215, 0, 0.1);
+  color: rgba(128, 128, 128, 0.1);
   font-family: Georgia, serif;
   line-height: 1;
   pointer-events: none;
@@ -160,10 +160,10 @@
   position: absolute;
   inset: -2px;
   background: linear-gradient(135deg, 
-    rgba(255, 215, 0, 0.2) 0%, 
+    rgba(128, 128, 128, 0.1) 0%, 
     transparent 30%, 
     transparent 70%, 
-    rgba(255, 215, 0, 0.1) 100%
+    rgba(128, 128, 128, 0.05) 100%
   );
   border-radius: 26px;
   z-index: -1;
@@ -173,11 +173,11 @@
 
 .review-card:hover {
   transform: translateY(-8px);
-  border-color: rgba(255, 215, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
   box-shadow: 
     0 30px 60px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 215, 0, 0.1),
-    0 0 40px rgba(255, 215, 0, 0.08);
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 40px rgba(128, 128, 128, 0.08);
 }
 
 .review-card:hover .review-card__glow {
@@ -225,8 +225,8 @@
   justify-content: center;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #FFD700;
-  background: rgba(255, 215, 0, 0.1);
+  color: #808080;
+  background: rgba(128, 128, 128, 0.1);
 }
 
 .review-meta {
@@ -252,12 +252,12 @@
 }
 
 .star-full {
-  color: #FFD700;
-  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.5));
+  color: #808080;
+  filter: drop-shadow(0 0 4px rgba(128, 128, 128, 0.5));
 }
 
 .star-half {
-  color: #FFD700;
+  color: #808080;
 }
 
 .star-empty {
@@ -287,8 +287,8 @@
 .review-car {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #FFD700;
-  background: rgba(255, 215, 0, 0.1);
+  color: #808080;
+  background: rgba(128, 128, 128, 0.1);
   padding: 4px 12px;
   border-radius: 20px;
 }
@@ -332,9 +332,9 @@
 }
 
 .reviews-arrow:hover {
-  background: rgba(255, 215, 0, 0.15);
-  border-color: rgba(255, 215, 0, 0.4);
-  box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+  background: rgba(128, 128, 128, 0.15);
+  border-color: rgba(128, 128, 128, 0.4);
+  box-shadow: 0 0 30px rgba(128, 128, 128, 0.2);
   transform: translateY(-50%) scale(1.1);
 }
 
@@ -362,11 +362,11 @@
 .reviews-dot__fill {
   position: absolute;
   inset: 0;
-  background: #FFD700;
+  background: #808080;
   border-radius: 50%;
   transform: scale(0);
   transition: transform 0.3s ease;
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 10px rgba(128, 128, 128, 0.5);
 }
 
 .reviews-dot.active .reviews-dot__fill {
@@ -389,7 +389,7 @@
 
 .reviews-progress__bar {
   height: 100%;
-  background: linear-gradient(90deg, #FFD700, rgba(255, 215, 0, 0.5));
+  background: linear-gradient(90deg, #808080, rgba(128, 128, 128, 0.5));
   border-radius: 3px;
   transition: width 0.3s ease;
 }

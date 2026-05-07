@@ -129,7 +129,8 @@
 
 .image-wrapper img {
   width: 100%;
-  height: auto;
+  max-height: 400px;
+  object-fit: cover;
   display: block;
   transition: transform 0.6s ease;
 }
@@ -312,47 +313,106 @@
 
 /* Vision & Mission Section */
 .about-vision-mission {
-  padding: 100px min(6vw, 70px);
-  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+  padding: 80px min(6vw, 70px);
+  background: #0a0a0a;
+  position: relative;
+}
+
+.about-vision-mission::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.02) 0%, 
+    transparent 50%, 
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  pointer-events: none;
 }
 
 .about-vision-mission__container {
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
-.vision-mission-grid {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 60px;
-  align-items: start;
+.vision-section, .mission-section {
+  margin-bottom: 60px;
 }
 
-.vision-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 40px;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+.section-heading {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin: 0 0 40px;
   color: #fff;
-  height: 100%;
+  position: relative;
+  display: inline-block;
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff, transparent);
+}
+
+.vision-content {
+  margin-bottom: 80px;
+}
+
+.vision-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 30px;
+  max-width: 900px;
+}
+
+.mission-content {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 50px;
 }
 
-.vision-card h3 {
-  font-size: 1.8rem;
-  font-weight: 800;
-  margin: 0 0 20px;
+.mission-item {
+  position: relative;
+  padding-left: 40px;
+}
+
+.mission-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.mission-title {
+  font-size: 1.3rem;
+  font-weight: 400;
   color: #fff;
+  margin: 0 0 15px;
+  letter-spacing: -0.01em;
 }
 
-.mission-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
+.mission-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  max-width: 800px;
 }
 
 .mission-card {
@@ -718,7 +778,7 @@
 /* CTA Section */
 .about-cta {
   padding: 100px min(6vw, 70px);
-  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+  background: #ffffff;
 }
 
 .about-cta__container {
@@ -730,13 +790,13 @@
 .cta-content h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
-  color: #fff;
+  color: #000000;
   margin: 0 0 20px;
 }
 
 .cta-content p {
   font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(0, 0, 0, 0.8);
   margin: 0 0 40px;
 }
 
@@ -749,35 +809,46 @@
 
 .cta-btn {
   display: inline-block;
-  padding: 16px 32px;
+  padding: 18px 36px;
   border-radius: 50px;
   text-decoration: none;
   font-weight: 600;
   font-size: 1rem;
-  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .cta-btn.primary {
-  background: rgba(255, 255, 255, 0.95);
-  color: #000;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.1);
 }
 
 .cta-btn.primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .cta-btn.secondary {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #000000;
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.3);
+  position: relative;
 }
 
 .cta-btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-2px);
+  background: #ffffff;
+  color: #000000;
+  border-color: rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 /* Animated Cards */

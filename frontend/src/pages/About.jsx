@@ -121,7 +121,7 @@ function About() {
           <div className="about-intro__grid">
             <div className="about-intro__image">
               <div className="image-wrapper">
-                <img src="/Before.png" alt="Premium Car Detailing" />
+                <img src="/AboutUsService.jpg" alt="Premium Car Detailing" />
                 <div className="image-overlay" />
               </div>
             </div>
@@ -154,46 +154,7 @@ function About() {
         </div>
       </section>
 
-      {/* Service Men Slider Section */}
-      <section className="service-men-slider">
-        <div className="service-men__container">
-          <div className="service-men__header">
-            <h2 className="section-title">Our Expert Team</h2>
-            <p className="section-subtitle">Meet the skilled professionals behind our premium services</p>
-          </div>
-          <div className="service-men__slider">
-            {teamMembers.map((member, index) => (
-              <div 
-                key={member.id}
-                className={`service-man-card ${index === activeServiceMan ? 'active' : ''}`}
-                onClick={() => handleServiceManClick(index)}
-              >
-                <div className="service-man-image">
-                  <img src={member.image} alt={member.name} />
-                  <div className="service-man-overlay">
-                    <div className="service-man-info">
-                      <h4>{member.name}</h4>
-                      <p>{member.role}</p>
-                      <span className="expertise">{member.expertise}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="service-men__indicators">
-            {teamMembers.map((_, index) => (
-              <button
-                key={index}
-                className={`indicator ${index === activeServiceMan ? 'active' : ''}`}
-                onClick={() => handleServiceManClick(index)}
-                aria-label={`View team member ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
+      
       {/* Image Gallery Section */}
       <section className="about-gallery">
         <div className="about-gallery__container">
@@ -229,92 +190,50 @@ function About() {
       {/* Vision & Mission Section */}
       <section className="about-vision-mission">
         <div className="about-vision-mission__container">
-          <div className="vision-mission-grid">
-            {/* Vision Card */}
-            <AnimatedCard delay="0ms">
-              <div className="vision-card">
-                <div className="card-icon">
-                  <FiEye />
-                </div>
-                <h3>Our Vision</h3>
-                <p>
-                  To be the premier destination for automotive excellence, 
-                  setting the standard in luxury vehicle care and customization 
-                  across the industry.
+          {/* Vision Section */}
+          <div className="vision-section">
+            <h2 className="section-heading">Our Vision</h2>
+            <div className="vision-content">
+              <p className="vision-text">
+                At Phantom Auto Centre, we don't see car care as just cleaning or polishing: it's about how a vehicle is maintained over time and how it represents its owner every day.
+              </p>
+              <p className="vision-text">
+                Our vision is to set a higher standard in detailing by focusing on work that actually makes a difference: cleaner surfaces that last, protection that holds up, and results that stay noticeable long after service is done.
+              </p>
+              <p className="vision-text">
+                We want car owners to feel confident every time they look at their vehicle, not because it looks new for a day, but because it stays well cared for in the long run.
+              </p>
+            </div>
+          </div>
+
+          {/* Mission Section */}
+          <div className="mission-section">
+            <h2 className="section-heading">Our Mission</h2>
+            <div className="mission-content">
+              <div className="mission-item">
+                <h3 className="mission-title">1. Quality Car Care You Can Trust</h3>
+                <p className="mission-text">
+                  We provide professional detailing services that keep your car clean, well-maintained, and protected. Every job is done with care to ensure a proper and lasting finish.
                 </p>
               </div>
-            </AnimatedCard>
-
-            {/* Mission Cards */}
-            <div className="mission-grid">
-              {[
-                {
-                  icon: FiTarget,
-                  title: "Precision Service",
-                  text: "Delivering meticulous attention to detail in every service we provide."
-                },
-                {
-                  icon: FiAward,
-                  title: "Quality Excellence",
-                  text: "Using only premium products and proven techniques for lasting results."
-                },
-                {
-                  icon: FiUsers,
-                  title: "Customer Satisfaction",
-                  text: "Building lasting relationships through exceptional service and trust."
-                }
-              ].map((mission, index) => (
-                <AnimatedCard key={index} delay={`${(index + 1) * 150}ms`}>
-                  <div className="mission-card">
-                    <div className="card-icon">
-                      <mission.icon />
-                    </div>
-                    <h4>{mission.title}</h4>
-                    <p>{mission.text}</p>
-                  </div>
-                </AnimatedCard>
-              ))}
+              <div className="mission-item">
+                <h3 className="mission-title">2. Smarter, Responsible Methods</h3>
+                <p className="mission-text">
+                  We use safe products and careful water usage practices to reduce waste while still delivering strong, effective results for your vehicle.
+                </p>
+              </div>
+              <div className="mission-item">
+                <h3 className="mission-title">3. Service You Can Rely On</h3>
+                <p className="mission-text">
+                  We focus on honest communication, consistent quality, and making sure every customer gets exactly what their car needs: nothing unnecessary, just professional car care.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="about-team">
-        <div className="about-team__container">
-          <div className="team-header">
-            <h2 className="team-experts-title">Our Experts</h2>
-            <p className="section-subtitle">The skilled professionals behind our premium services</p>
-          </div>
-          <div className="team-grid">
-            {teamMembers.map((member, index) => (
-              <AnimatedCard key={member.id} delay={`${index * 150}ms`}>
-                <div className="team-card">
-                  <div 
-                    className="team-image" 
-                    style={{ animationDelay: `${index * 200}ms` }}
-                  >
-                    <img src={member.image} alt={member.name} />
-                    <div className="team-overlay">
-                      <div className="team-expertise">
-                        {member.expertise}
-                      </div>
-                    </div>
-                  </div>
-                  <div 
-                    className="team-info" 
-                    style={{ animationDelay: `${index * 200 + 300}ms` }}
-                  >
-                    <h4>{member.name}</h4>
-                    <p className="team-role">{member.role}</p>
-                  </div>
-                </div>
-              </AnimatedCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      
       {/* Contact CTA Section */}
       <section className="about-cta">
         <div className="about-cta__container">

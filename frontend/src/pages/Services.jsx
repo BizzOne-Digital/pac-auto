@@ -213,10 +213,13 @@ function Services() {
                         className="service-image-luxury"
                         loading={index === 0 ? 'eager' : 'lazy'}
                       />
-                      {/* Overlay Gradient */}
-                      <div className="image-overlay" />
                       {/* Tag Badge */}
                       <span className="service-tag">{service.tag}</span>
+                      {/* Description Overlay */}
+                      <div className="service-overlay-description">
+                        <h3>{service.title}</h3>
+                        <p>{service.description}</p>
+                      </div>
                     </div>
 
                     {/* Content */}
