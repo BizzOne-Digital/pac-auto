@@ -1,7 +1,8 @@
 {
+  "version": 2,
   "rewrites": [
     {
-      "source": "/((?!api|static|.*\\..*).*)",
+      "source": "/((?!api|trpc|static|.*\\..*).*)",
       "destination": "/index.html"
     }
   ],
@@ -16,7 +17,7 @@
       ]
     },
     {
-      "source": "/(.*\\.(jpg|jpeg|png|gif|svg|ico|webp))",
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
