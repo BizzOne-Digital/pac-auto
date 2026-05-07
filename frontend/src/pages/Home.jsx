@@ -49,7 +49,7 @@ function AnimatedServiceCard({ service, direction, delay }) {
   )
 }
 
-const heroImages = ['/H1%20(2).jpg', '/H2.jpg', '/H3.jpg']
+const heroImages = ['/H1.jpg', '/H2.jpg', '/H3.jpg']
 
 const statsData = [
   { icon: FiClock, target: 65250, suffix: '+', label: 'Hours of Works' },
