@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { FiMapPin, FiPhone, FiMail, FiClock, FiAward, FiUsers, FiTarget, FiEye, FiCheckCircle } from 'react-icons/fi'
 import './About.css'
 
@@ -321,12 +322,12 @@ function About() {
             <h2>Ready to Experience Premium Automotive Care?</h2>
             <p>Join thousands of satisfied customers who trust Phantom Auto Centre</p>
             <div className="cta-buttons">
-              <a href="/contact" className="cta-btn primary">
+              <Link to="/contact" className="cta-btn primary">
                 Get In Touch
-              </a>
-              <a href="/services" className="cta-btn secondary">
+              </Link>
+              <Link to="/services" className="cta-btn secondary">
                 Our Services
-              </a>
+              </Link>
             </div>
           </div>
         </div>

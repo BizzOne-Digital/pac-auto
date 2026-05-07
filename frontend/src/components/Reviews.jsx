@@ -98,15 +98,22 @@ function Reviews() {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  // Auto-slide
+  // Auto-play with pause on hover and error handling
   useEffect(() => {
     if (!isPaused) {
       intervalRef.current = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % reviews.length)
+        try {
+          setCurrentIndex((prev) => (prev + 1) % reviews.length)
+        } catch (error) {
+          // Ignore AbortError from animation interruptions
+          if (error.name !== 'AbortError') {
+            console.error('Reviews auto-play error:', error)
+          }
+        }
       }, 4000)
     }
     return () => clearInterval(intervalRef.current)
-  }, [isPaused])
+  }, [isPaused, reviews.length])
 
   // Initial load animation
   useEffect(() => {

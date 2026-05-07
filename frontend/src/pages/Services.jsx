@@ -81,10 +81,19 @@ function Services() {
     setTimeout(() => setIsAnimating(false), 800)
   }
 
-  // Auto-play
+  // Auto-play with error handling
   useEffect(() => {
     if (!isHovered && !isAnimating) {
-      intervalRef.current = setInterval(nextSlide, 4000)
+      intervalRef.current = setInterval(() => {
+        try {
+          nextSlide()
+        } catch (error) {
+          // Ignore AbortError from animation interruptions
+          if (error.name !== 'AbortError') {
+            console.error('Auto-play error:', error)
+          }
+        }
+      }, 4000)
     }
     return () => clearInterval(intervalRef.current)
   }, [isHovered, isAnimating, nextSlide])

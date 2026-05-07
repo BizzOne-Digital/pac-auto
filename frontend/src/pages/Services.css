@@ -232,6 +232,11 @@
   animation-play-state: running;
 }
 
+/* Prevent animation interruption errors */
+.progress-bar {
+  will-change: transform;
+}
+
 /* ============================================
    PREMIUM CAROUSEL SECTION
    ============================================ */
