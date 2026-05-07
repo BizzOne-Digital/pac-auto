@@ -401,37 +401,26 @@ function Home() {
         </div>
       </section>
 
-      {/* Luxury Appointment Section */}
-      <section className="luxury-appointment-section">
-        <div className="luxury-appointment-container">
-          <div className="luxury-appointment-content">
-            <h2 className="luxury-title">Want your car to shine like new again?</h2>
-            <p className="luxury-subtitle">Experience premium detailing services that bring back the showroom shine</p>
-            <div className="luxury-buttons">
-              <Link to="/mobile-detailing" className="luxury-btn primary-luxury-btn">
-                <span className="luxury-btn-content">
-                  <span>Book Now</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </span>
-                <div className="luxury-btn-glow" />
-              </Link>
-              <Link to="/contact" className="luxury-btn secondary-luxury-btn">
-                <span className="luxury-btn-content">
-                  <span>Make Appointment</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                </span>
-                <div className="luxury-btn-glow" />
-              </Link>
-            </div>
+      {/* About Us Section */}
+      <section className="home-about-section">
+        <div className="home-about-container">
+          <div className="home-about-content">
+            <h2 className="home-about-title">About Phantom Auto Centre</h2>
+            <p className="home-about-text">
+              At Phantom Auto Centre, we transform vehicles into works of art with over two decades of expertise in luxury automotive care. Our team delivers unparalleled detailing, customization, and mechanical services that exceed expectations.
+            </p>
+            <p className="home-about-text">
+              We combine cutting-edge technology with traditional craftsmanship to provide premium automotive solutions. Your satisfaction is our priority, and we stand behind our work with quality guarantees.
+            </p>
+          </div>
+          <div className="home-about-image">
+            <img src="/AboutUsService.jpg" alt="About Phantom Auto Centre" />
           </div>
         </div>
       </section>
 
+      {/* Luxury Appointment Section */}
+      
       <section className="home-services-preview" aria-label="Service preview">
         <div className="home-services-preview__inner">
           <header className="home-services-preview__head">
@@ -712,6 +701,37 @@ function Home() {
       )}
       
       <Reviews />
+
+      {/* Luxury Appointment Section */}
+      <section className="luxury-appointment-section">
+        <div className="luxury-appointment-container">
+          <div className="luxury-appointment-content">
+            <h2 className="luxury-title">Want your car to shine like new again?</h2>
+            <p className="luxury-subtitle">Experience premium detailing services that bring back the showroom shine</p>
+            <div className="luxury-buttons">
+              <Link to="/mobile-detailing" className="luxury-btn primary-luxury-btn">
+                <span className="luxury-btn-content">
+                  <span>Book Now</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </span>
+                <div className="luxury-btn-glow" />
+              </Link>
+              <Link to="/contact" className="luxury-btn secondary-luxury-btn">
+                <span className="luxury-btn-content">
+                  <span>Make Appointment</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+                <div className="luxury-btn-glow" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
