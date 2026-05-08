@@ -9,6 +9,7 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
+    cssMinify: false,
     rollupOptions: {
       output: {
         manualChunks: undefined,

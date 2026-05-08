@@ -384,7 +384,6 @@
   flex-direction: column;
 }
 
-
 /* Card Glow Effect */
 .services-carousel-card-glow {
   position: absolute;
@@ -398,7 +397,6 @@
   opacity: 0;
   transition: opacity 0.5s ease;
 }
-
 
 @keyframes glowPulse {
   0%, 100% { opacity: 0.5; }
@@ -440,7 +438,6 @@
   transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   filter: brightness(0.9) contrast(1.1);
 }
-
 
 .image-overlay {
   position: absolute;
