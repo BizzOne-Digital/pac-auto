@@ -1,14 +1,17 @@
 import { useState } from 'react'
-import { createBooking } from '../api/booking'
+import { sendBookingEmail } from './FormspreeConfig'
+import './BookingForm.css'
 
-function BookingForm({ selectedPackage }) {
+function BookingForm() {
   const [formData, setFormData] = useState({
     name: '',
+    email: '',
     phone: '',
     address: '',
     carModel: '',
     date: '',
     time: '',
+    service: '',
   })
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState('')
@@ -33,11 +36,7 @@ function BookingForm({ selectedPackage }) {
       return
     }
 
-    if (!selectedPackage) {
-      setError('Please select a package.')
-      return
-    }
-
+    
     if (String(formData.phone).trim().length < 10) {
       setError('Phone should be at least 10 characters.')
       return
@@ -46,15 +45,21 @@ function BookingForm({ selectedPackage }) {
     setLoading(true)
 
     try {
-      const response = await createBooking({ ...formData, selectedPackage })
-      setSuccess(response.message || 'Booking created successfully')
+      const result = await sendBookingEmail(formData)
+      if (result.success) {
+        setSuccess(result.message)
+      } else {
+        throw new Error(result.message)
+      }
       setFormData({
         name: '',
+        email: '',
         phone: '',
         address: '',
         carModel: '',
         date: '',
         time: '',
+        service: '',
       })
     } catch (apiError) {
       setError(apiError.message || 'Failed to create booking.')
@@ -64,21 +69,18 @@ function BookingForm({ selectedPackage }) {
   }
 
   return (
-    <section className="booking-form-section" aria-label="Booking form">
-      <div className="booking-form-card">
-        <header className="booking-form-card__head">
+    <section className="bf-booking-form-section" aria-label="Booking form">
+      <div className="bf-booking-form-card">
+        <header className="bf-booking-form-card__head">
           <h2>Booking Details</h2>
           <p>
-            Selected package:{' '}
-            <span className="booking-form-card__package">
-              {selectedPackage || 'None'}
-            </span>
+            Fill in your details to book your mobile detailing service
           </p>
         </header>
 
-        <form className="booking-form" onSubmit={handleSubmit}>
-          <div className="booking-form__row booking-form__row--two">
-            <label className="booking-field">
+        <form className="bf-booking-form" onSubmit={handleSubmit}>
+          <div className="bf-booking-form__row bf-booking-form__row--two">
+            <label className="bf-booking-field">
               <span>Full Name</span>
               <input
                 type="text"
@@ -88,10 +90,27 @@ function BookingForm({ selectedPackage }) {
                 onChange={handleChange}
                 required
                 disabled={loading}
+                className="bf-booking-input"
               />
             </label>
 
-            <label className="booking-field">
+            <label className="bf-booking-field">
+              <span>Email Address</span>
+              <input
+                type="email"
+                name="email"
+                placeholder="your.email@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                disabled={loading}
+                className="bf-booking-input"
+              />
+            </label>
+          </div>
+
+          <div className="bf-booking-form__row">
+            <label className="bf-booking-field">
               <span>Phone Number</span>
               <input
                 type="tel"
@@ -101,11 +120,12 @@ function BookingForm({ selectedPackage }) {
                 onChange={handleChange}
                 required
                 disabled={loading}
+                className="bf-booking-input"
               />
             </label>
           </div>
 
-          <label className="booking-field">
+          <label className="bf-booking-field">
             <span>Address</span>
             <input
               type="text"
@@ -115,10 +135,11 @@ function BookingForm({ selectedPackage }) {
               onChange={handleChange}
               required
               disabled={loading}
+              className="bf-booking-input"
             />
           </label>
 
-          <label className="booking-field">
+          <label className="bf-booking-field">
             <span>Car Model</span>
             <input
               type="text"
@@ -128,11 +149,39 @@ function BookingForm({ selectedPackage }) {
               onChange={handleChange}
               required
               disabled={loading}
+              className="bf-booking-input"
             />
           </label>
 
-          <div className="booking-form__row booking-form__row--three">
-            <label className="booking-field">
+          <label className="bf-booking-field">
+            <span>Service Type</span>
+            <select
+              name="service"
+              value={formData.service}
+              onChange={handleChange}
+              required
+              disabled={loading}
+              className="bf-booking-select"
+            >
+              <option value="">Select a service</option>
+              <option value="tires">Tires</option>
+              <option value="brakes">Brakes</option>
+              <option value="oil-changes">Oil Changes</option>
+              <option value="safety-certification">Safety Certification</option>
+              <option value="vinyl-wrapping">Vinyl Wrapping</option>
+              <option value="detailing">Detailing</option>
+              <option value="paint-correction">Paint Correction</option>
+              <option value="ambient-lighting">Ambient Lighting</option>
+              <option value="starlights">Starlights</option>
+              <option value="dashcams">Dashcams</option>
+              <option value="carplay-installs">CarPlay Installs</option>
+              <option value="paint-protection-film">Paint Protection Film (PPF)</option>
+              <option value="ceramic-coating">Ceramic Coating</option>
+            </select>
+          </label>
+
+          <div className="bf-booking-form__row bf-booking-form__row--two">
+            <label className="bf-booking-field">
               <span>Date</span>
               <input
                 type="date"
@@ -141,10 +190,11 @@ function BookingForm({ selectedPackage }) {
                 onChange={handleChange}
                 required
                 disabled={loading}
+                className="bf-booking-input"
               />
             </label>
 
-            <label className="booking-field">
+            <label className="bf-booking-field">
               <span>Time</span>
               <input
                 type="time"
@@ -153,25 +203,19 @@ function BookingForm({ selectedPackage }) {
                 onChange={handleChange}
                 required
                 disabled={loading}
+                className="bf-booking-input"
               />
             </label>
-
-            <div className="booking-field booking-field--fake">
-              <span>Status</span>
-              <div className="booking-field__status">
-                {loading ? 'Submitting…' : 'Ready'}
-              </div>
-            </div>
           </div>
 
-          {error ? <div className="booking-alert booking-alert--error">{error}</div> : null}
+          {error ? <div className="bf-booking-alert bf-booking-alert--error">{error}</div> : null}
           {success ? (
-            <div className="booking-alert booking-alert--success">{success}</div>
+            <div className="bf-booking-alert bf-booking-alert--success">{success}</div>
           ) : null}
 
           <button
             type="submit"
-            className="booking-submit"
+            className="bf-booking-submit"
             disabled={loading}
           >
             {loading ? 'Submitting…' : 'Confirm Booking'}

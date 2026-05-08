@@ -1,11 +1,7 @@
-import { useState } from 'react'
 import './MobileDetailing.css'
-import PackageSelector from '../components/PackageSelector'
 import BookingForm from '../components/BookingForm'
 
 function MobileDetailing() {
-  const [selectedPackage, setSelectedPackage] = useState('')
-
   return (
     <main className="booking-page">
       <section className="booking-hero" aria-label="Booking hero">
@@ -19,11 +15,7 @@ function MobileDetailing() {
 
       <section className="booking-content" aria-label="Booking content">
         <div className="booking-content__inner">
-          <PackageSelector
-            selectedPackage={selectedPackage}
-            onSelectPackage={setSelectedPackage}
-          />
-          <BookingForm selectedPackage={selectedPackage} />
+          <BookingForm />
         </div>
       </section>
     </main>

@@ -246,7 +246,7 @@ function FAQ() {
       <section className="faq-cta">
         <div className="faq-cta__container">
           <div className="cta-content">
-            <h2>Still have questions?</h2>
+            <h2>STILL HAVE QUESTIONS?</h2>
             <p>Our team is here to help you with any inquiries about our services</p>
             <div className="cta-buttons">
               <Link to="/contact" className="cta-btn primary">

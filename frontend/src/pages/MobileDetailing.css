@@ -6,7 +6,7 @@
 
 .booking-hero {
   position: relative;
-  min-height: 58vh;
+  min-height: 90vh;
   padding: 120px min(6vw, 70px) 76px;
   display: grid;
   place-items: center;

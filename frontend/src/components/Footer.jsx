@@ -30,6 +30,11 @@ function Footer() {
                 </Link>
               </li>
               <li>
+                <Link className="lux-footer__link" to="/about">
+                  <FiArrowUpRight aria-hidden="true" /> About
+                </Link>
+              </li>
+              <li>
                 <Link className="lux-footer__link" to="/services">
                   <FiArrowUpRight aria-hidden="true" /> Services
                 </Link>
@@ -40,8 +45,18 @@ function Footer() {
                 </Link>
               </li>
               <li>
+                <Link className="lux-footer__link" to="/faq">
+                  <FiArrowUpRight aria-hidden="true" /> FAQ
+                </Link>
+              </li>
+              <li>
                 <Link className="lux-footer__link" to="/mobile-detailing">
-                  <FiArrowUpRight aria-hidden="true" /> Mobile Detailing
+                  <FiArrowUpRight aria-hidden="true" /> Book Now
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/contact">
+                  <FiArrowUpRight aria-hidden="true" /> Contact
                 </Link>
               </li>
             </ul>
@@ -51,28 +66,68 @@ function Footer() {
             <div className="lux-footer__title">Services</div>
             <ul className="lux-footer__list">
               <li>
-                <Link className="lux-footer__link" to="/services#tires">
-                  <FiArrowUpRight aria-hidden="true" /> Tires
+                <Link className="lux-footer__link" to="/services/vinyl-wrapping">
+                  <FiArrowUpRight aria-hidden="true" /> Vinyl Wrapping
                 </Link>
               </li>
               <li>
-                <Link className="lux-footer__link" to="/services#brakes">
-                  <FiArrowUpRight aria-hidden="true" /> Brakes
+                <Link className="lux-footer__link" to="/services/paint-correction">
+                  <FiArrowUpRight aria-hidden="true" /> Paint Correction
                 </Link>
               </li>
               <li>
-                <Link className="lux-footer__link" to="/services#oil-change">
-                  <FiArrowUpRight aria-hidden="true" /> Oil Change
+                <Link className="lux-footer__link" to="/services/detailing">
+                  <FiArrowUpRight aria-hidden="true" /> Car Detailing
                 </Link>
               </li>
               <li>
-                <Link className="lux-footer__link" to="/services#ceramic-coating">
+                <Link className="lux-footer__link" to="/services/ambient-lighting">
+                  <FiArrowUpRight aria-hidden="true" /> Ambient Lighting
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services/starlight-headliner">
+                  <FiArrowUpRight aria-hidden="true" /> Starlight Headliner
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services/dashcam">
+                  <FiArrowUpRight aria-hidden="true" /> Dashcam Installation
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services/carplay-installation">
+                  <FiArrowUpRight aria-hidden="true" /> CarPlay Installation
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services/paint-protection-film">
+                  <FiArrowUpRight aria-hidden="true" /> Paint Protection Film
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services/ceramic-coating">
                   <FiArrowUpRight aria-hidden="true" /> Ceramic Coating
                 </Link>
               </li>
               <li>
-                <Link className="lux-footer__link" to="/services#vinyl-wrap">
-                  <FiArrowUpRight aria-hidden="true" /> Vinyl Wrap
+                <Link className="lux-footer__link" to="/services/tire-repairing">
+                  <FiArrowUpRight aria-hidden="true" /> Tire Repairing
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services/brake-repair">
+                  <FiArrowUpRight aria-hidden="true" /> Brake Repair
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services/oil-change">
+                  <FiArrowUpRight aria-hidden="true" /> Oil Change
+                </Link>
+              </li>
+              <li>
+                <Link className="lux-footer__link" to="/services/safety-certification">
+                  <FiArrowUpRight aria-hidden="true" /> Safety Certification
                 </Link>
               </li>
             </ul>

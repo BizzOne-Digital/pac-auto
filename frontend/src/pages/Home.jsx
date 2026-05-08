@@ -252,36 +252,36 @@ function Home() {
         </div>
 
         {/* Enhanced Hero Content with Premium Animations */}
-        <div className="hero-content">
-          <div className="hero-text-wrapper">
-            <h1 className="hero-title">
-              <span className="title-line">Premium Car Care</span>
-              <span className="title-line">& Mobile Detailing</span>
+        <div className="hero-content-phantom-main-wrapper">
+          <div className="hero-text-container-phantom-2024">
+            <h1 className="hero-heading-phantom-premium">
+              <span className="hero-title-line-phantom-first">Premium Car Care</span>
+              <span className="hero-title-line-phantom-second">& Mobile Detailing</span>
             </h1>
-            <p className="hero-subtitle">
+            <p className="hero-description-phantom-subtitle">
               Mechanical Repairs • Customization • Professional Mobile Detailing
             </p>
           </div>
 
-          <div className="hero-actions">
-            <Link to="/mobile-detailing" className="hero-btn primary-btn">
-              <span className="btn-content">
-                <span>Book Mobile Detailing</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <div className="hero-buttons-container-phantom-actions">
+            <Link to="/mobile-detailing" className="hero-button-phantom-primary-cta">
+              <span className="hero-button-content-phantom-primary">
+                <span className="hero-button-text-phantom-primary">Book Mobile Detailing</span>
+                <svg className="hero-button-icon-phantom-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </span>
-              <div className="btn-glow" />
+              <div className="hero-button-glow-phantom-primary" />
             </Link>
-            <Link to="/services" className="hero-btn secondary-btn">
-              <span className="btn-content">
-                <span>Explore Services</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <Link to="/services" className="hero-button-phantom-secondary-cta">
+              <span className="hero-button-content-phantom-secondary">
+                <span className="hero-button-text-phantom-secondary">Explore Services</span>
+                <svg className="hero-button-icon-phantom-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
                 </svg>
               </span>
-              <div className="btn-glow" />
+              <div className="hero-button-glow-phantom-secondary" />
             </Link>
           </div>
         </div>

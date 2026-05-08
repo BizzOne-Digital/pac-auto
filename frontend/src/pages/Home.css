@@ -165,7 +165,7 @@
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   width: min(980px, 88%);
   color: #fff;
 }
@@ -181,6 +181,8 @@
   letter-spacing: -0.03em;
   max-width: 760px;
   font-weight: 700;
+  color: #ffffff !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .title-line {
@@ -207,13 +209,14 @@
 
 .hero-subtitle {
   margin: 0;
-  color: rgba(255, 255, 255, 0.84);
+  color: #ffffff !important;
   font-size: clamp(0.95rem, 1.5vw, 1.2rem);
   max-width: 760px;
   opacity: 0;
   transform: translateY(20px);
   animation: subtitleFadeIn 0.8s ease forwards;
   animation-delay: 0.6s;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 @keyframes subtitleFadeIn {
@@ -233,8 +236,8 @@
 .hero-btn {
   position: relative;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  color: #ffffff !important;
   padding: 14px 24px;
   border-radius: 999px;
   font-weight: 600;
@@ -247,6 +250,7 @@
   transform: translateY(20px);
   animation: btnSlideIn 0.8s ease forwards;
   animation-delay: 0.8s;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 .hero-btn:nth-child(2) {
@@ -479,6 +483,176 @@
     justify-content: center;
     padding: 10px 14px;
     font-size: 0.8rem;
+  }
+}
+
+/* Ensure hero elements are visible immediately */
+.hero-section .title-line,
+.hero-section .hero-subtitle,
+.hero-section .hero-btn {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Phantom Hero Classes - Ultra Unique */
+.hero-content-phantom-main-wrapper {
+  position: relative;
+  z-index: 9999 !important;
+  width: min(980px, 88%);
+  color: #fff !important;
+}
+
+.hero-text-container-phantom-2024 {
+  margin-bottom: 30px;
+}
+
+.hero-heading-phantom-premium {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 760px;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9) !important;
+}
+
+.hero-title-line-phantom-first,
+.hero-title-line-phantom-second {
+  display: block;
+  color: #ffffff !important;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9) !important;
+}
+
+.hero-description-phantom-subtitle {
+  margin: 0;
+  color: #ffffff !important;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  max-width: 760px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9) !important;
+}
+
+.hero-buttons-container-phantom-actions {
+  margin-top: 34px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-button-phantom-primary-cta,
+.hero-button-phantom-secondary-cta {
+  position: relative;
+  text-decoration: none;
+  border: 2px solid #ffffff !important;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9) !important;
+}
+
+.hero-button-phantom-primary-cta {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+.hero-button-phantom-secondary-cta {
+  background: rgba(0, 0, 0, 0.7) !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.hero-button-phantom-primary-cta:hover,
+.hero-button-phantom-secondary-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: #ffffff !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-button-phantom-primary-cta:hover {
+  background: rgba(255, 255, 255, 1) !important;
+}
+
+.hero-button-phantom-secondary-cta:hover {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.hero-button-content-phantom-primary,
+.hero-button-content-phantom-secondary {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.hero-button-content-phantom-primary {
+  color: #000000 !important;
+}
+
+.hero-button-content-phantom-secondary {
+  color: #ffffff !important;
+}
+
+.hero-button-text-phantom-primary,
+.hero-button-text-phantom-secondary {
+  font-weight: 600;
+}
+
+.hero-button-icon-phantom-primary,
+.hero-button-icon-phantom-secondary {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.hero-button-icon-phantom-primary {
+  fill: #000000 !important;
+  stroke: #000000 !important;
+}
+
+.hero-button-icon-phantom-secondary {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.hero-button-phantom-primary-cta:hover .hero-button-icon-phantom-primary,
+.hero-button-phantom-secondary-cta:hover .hero-button-icon-phantom-secondary {
+  transform: translateX(3px);
+}
+
+.hero-button-glow-phantom-primary,
+.hero-button-glow-phantom-secondary {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.hero-button-phantom-primary-cta:hover .hero-button-glow-phantom-primary,
+.hero-button-phantom-secondary-cta:hover .hero-button-glow-phantom-secondary {
+  opacity: 1;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Reduced motion support for hero section */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section .title-line,
+  .hero-section .hero-subtitle,
+  .hero-section .hero-btn {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }
 

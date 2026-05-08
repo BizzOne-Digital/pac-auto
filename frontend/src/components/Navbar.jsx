@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 function Navbar() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
+
+  const handleHomeClick = (e) => {
+    e.preventDefault()
+    navigate('/')
+    window.scrollTo(0, 0)
+  }
 
   useEffect(() => {
     setOpen(false)
@@ -12,7 +19,7 @@ function Navbar() {
   return (
     <nav className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Primary navigation">
       <div className="site-nav-top">
-        <Link to="/" className="site-logo">
+        <Link to="/" className="site-logo" onClick={handleHomeClick}>
           <img src="/navbar-logo.png" alt="Phantom Auto Center" className="logo-img" />
           <span className="logo-text">Phantom Auto Center</span>
         </Link>
@@ -34,7 +41,7 @@ function Navbar() {
       </div>
 
       <div className="site-nav-links" data-open={open ? 'true' : 'false'}>
-        <Link to="/">Home</Link>
+        <Link to="/" onClick={handleHomeClick}>Home</Link>
         <Link to="/about">About</Link>
         <Link to="/services">Services</Link>
         <Link to="/customizations">Customizations</Link>

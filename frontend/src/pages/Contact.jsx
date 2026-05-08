@@ -7,12 +7,12 @@ function Contact() {
     name: '',
     email: '',
     phone: '',
+    service_type: '',
     message: ''
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [submitMessage, setSubmitMessage] = useState('')
-  const [submitError, setSubmitError] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [success, setSuccess] = useState('')
+  const [error, setError] = useState('')
   const sectionRef = useRef(null)
   const formRef = useRef(null)
 
@@ -21,55 +21,61 @@ function Contact() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitMessage('')
-    setSubmitError(false)
-    
-    try {
-      // EmailJS configuration - Replace with your actual credentials
-      const serviceID = 'YOUR_SERVICE_ID'
-      const templateID = 'YOUR_TEMPLATE_ID'
-      const publicKey = 'YOUR_PUBLIC_KEY'
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setSuccess('')
+    setError('')
 
-      await emailjs.send(
-        serviceID,
-        templateID,
-        {
+    const hasEmptyField = Object.values(formData).some(
+      (value) => value.trim() === '',
+    )
+
+    if (hasEmptyField) {
+      setError('All fields are required.')
+      return
+    }
+
+    setLoading(true)
+
+    try {
+      const response = await fetch('https://formspree.io/f/mykodgzg', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
-          message: formData.message
-        },
-        publicKey
-      )
+          service_type: formData.service_type,
+          message: formData.message,
+          _subject: `New Contact Message - ${formData.name}`,
+          _template: 'table'
+        }),
+      })
       
-      setIsSubmitted(true)
-      setSubmitMessage('Message Sent Successfully!')
-      setSubmitError(false)
-      
-      // Reset form after 3 seconds
-      setTimeout(() => {
-        setFormData({ name: '', email: '', phone: '', message: '' })
-        setIsSubmitted(false)
-        setSubmitMessage('')
-      }, 3000)
-      
-    } catch (error) {
-      console.error('Form submission error:', error)
-      setSubmitMessage('Failed to send message. Please try again.')
-      setSubmitError(true)
+      if (response.ok) {
+        setSuccess('Message sent successfully! We will get back to you soon.')
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          service_type: '',
+          message: '',
+        })
+      } else {
+        throw new Error('Failed to send message')
+      }
+    } catch (apiError) {
+      setError(apiError.message || 'Failed to send message. Please try again.')
     } finally {
-      setIsSubmitting(false)
+      setLoading(false)
     }
   }
 
@@ -139,21 +145,8 @@ function Contact() {
               </div>
 
               <div className="contact-hours">
-                <h3>Business Hours</h3>
-                <div className="hours-list">
-                  <div className="hours-item">
-                    <span>Monday - Friday</span>
-                    <span>9:00 AM - 6:00 PM</span>
-                  </div>
-                  <div className="hours-item">
-                    <span>Saturday</span>
-                    <span>9:00 AM - 4:00 PM</span>
-                  </div>
-                  <div className="hours-item">
-                    <span>Sunday</span>
-                    <span>Closed</span>
-                  </div>
-                </div>
+                <h3>Available days</h3>
+                <p>Mon - Sat</p>
               </div>
             </div>
 
@@ -166,14 +159,9 @@ function Contact() {
 
               <form
                 ref={formRef}
-                action="https://formspree.io/f/xojrnqez"
-                method="POST"
+                onSubmit={handleSubmit}
                 className="contact-form"
               >
-                {/* Hidden fields for professional email template */}
-                <input type="hidden" name="_subject" value="New Contact Form Submission - Phantom Auto Centre" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_replyto" value="{{email}}" />
                 
                 <div className="form-row">
                   <div className="form-group">
@@ -187,7 +175,10 @@ function Contact() {
                       name="name"
                       className="form-input"
                       placeholder="Your full name"
+                      value={formData.name}
+                      onChange={handleChange}
                       required
+                      disabled={loading}
                     />
                   </div>
                   <div className="form-group">
@@ -201,7 +192,10 @@ function Contact() {
                       name="email"
                       className="form-input"
                       placeholder="your.email@example.com"
+                      value={formData.email}
+                      onChange={handleChange}
                       required
+                      disabled={loading}
                     />
                   </div>
                 </div>
@@ -217,6 +211,9 @@ function Contact() {
                     name="phone"
                     className="form-input"
                     placeholder="(555) 123-4567"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    disabled={loading}
                   />
                 </div>
 
@@ -228,16 +225,25 @@ function Contact() {
                     id="service_type"
                     name="service_type"
                     className="form-input"
+                    value={formData.service_type}
+                    onChange={handleChange}
                     required
+                    disabled={loading}
                   >
                     <option value="">Select a service...</option>
-                    <option value="Car Detailing">Car Detailing</option>
-                    <option value="Mobile Detailing">Mobile Detailing</option>
-                    <option value="Paint Protection">Paint Protection</option>
-                    <option value="Ceramic Coating">Ceramic Coating</option>
-                    <option value="Vehicle Customization">Vehicle Customization</option>
-                    <option value="Mechanical Services">Mechanical Services</option>
-                    <option value="Other">Other</option>
+                    <option value="tires">Tires</option>
+                    <option value="brakes">Brakes</option>
+                    <option value="oil-changes">Oil Changes</option>
+                    <option value="safety-certification">Safety Certification</option>
+                    <option value="vinyl-wrapping">Vinyl Wrapping</option>
+                    <option value="detailing">Detailing</option>
+                    <option value="paint-correction">Paint Correction</option>
+                    <option value="ambient-lighting">Ambient Lighting</option>
+                    <option value="starlights">Starlights</option>
+                    <option value="dashcams">Dashcams</option>
+                    <option value="carplay-installs">CarPlay Installs</option>
+                    <option value="paint-protection-film">Paint Protection Film (PPF)</option>
+                    <option value="ceramic-coating">Ceramic Coating</option>
                   </select>
                 </div>
 
@@ -251,13 +257,19 @@ function Contact() {
                     name="message"
                     className="form-textarea"
                     placeholder="Tell us about your automotive needs..."
+                    value={formData.message}
+                    onChange={handleChange}
                     required
+                    disabled={loading}
                   />
                 </div>
 
-                <button type="submit" className="submit-btn">
+                {error ? <div className="form-error">{error}</div> : null}
+                {success ? <div className="form-success">{success}</div> : null}
+
+                <button type="submit" className="submit-btn" disabled={loading}>
                   <FiSend />
-                  Send Message
+                  {loading ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
             </div>
