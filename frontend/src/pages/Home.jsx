@@ -428,7 +428,17 @@ function Home() {
                   }}
                 />
                 
-                                
+                {/* View Detail Button Overlay */}
+                <div className="gallery-view-detail-overlay">
+                  <Link 
+                    to={`/services/${item.id}`}
+                    className="gallery-view-detail-btn"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span>View Detail</span>
+                  </Link>
+                </div>
+                
                 <div className="gallery-frame-border" />
                 <div className="gallery-corner-decoration gallery-corner-tl" />
                 <div className="gallery-corner-decoration gallery-corner-tr" />

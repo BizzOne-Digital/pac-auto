@@ -2536,6 +2536,46 @@
   opacity: 1;
 }
 
+/* View Detail Button Overlay */
+.gallery-view-detail-overlay {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: transparent;
+  opacity: 1;
+  transition: all 0.3s ease;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.gallery-view-detail-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff !important;
+  color: #000000 !important;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 2px solid #000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  transform: none !important;
+  animation: none !important;
+}
+
+.gallery-view-detail-btn:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
 .gallery-info {
   margin-top: 1.5rem;
   text-align: center;
