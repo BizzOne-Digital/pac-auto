@@ -79,15 +79,12 @@ function ServiceCard({ service, index }) {
   }
 
   return (
-    <Link 
-      to={getServiceRoute(service.title)}
-      className="hss-card-link"
+    <div
+      ref={ref}
+      className={`hss-card ${isVisible ? 'hss-animate-in' : ''}`}
+      style={{ animationDelay: `${index * 0.1}s` }}
     >
-      <div
-        ref={ref}
-        className={`hss-card ${isVisible ? 'hss-animate-in' : ''}`}
-        style={{ animationDelay: `${index * 0.1}s` }}
-      >
+      <Link to={getServiceRoute(service.title)} className="hss-card-image-link">
         <div className="hss-card-image-wrap">
           <img
             src={service.image}
@@ -97,12 +94,13 @@ function ServiceCard({ service, index }) {
           />
           <div className="hss-card-overlay" />
         </div>
-        <div className="hss-card-content">
-          <h3 className="hss-card-title">{service.title}</h3>
-          <p className="hss-card-description">{service.description}</p>
-        </div>
+      </Link>
+      <div className="hss-card-content">
+        <h3 className="hss-card-title">{service.title}</h3>
+        <p className="hss-card-description">{service.description}</p>
+        <Link to={getServiceRoute(service.title)} className="hss-view-detail-btn">View Detail</Link>
       </div>
-    </Link>
+    </div>
   )
 }
 

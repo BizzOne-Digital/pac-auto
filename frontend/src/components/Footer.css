@@ -27,11 +27,11 @@ section.lux-footer__brand {
 }
 
 .lux-footer__grid {
-  max-width: 1180px;
+  max-width: 1400px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.2fr 0.9fr 0.9fr 1fr;
-  gap: 76px;
+  grid-template-columns: 1.5fr 0.7fr 0.7fr 0.8fr 1fr;
+  gap: 30px;
 }
 
 .lux-footer__logo {
@@ -135,7 +135,7 @@ section.lux-footer__brand {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 10px;
+  gap: 6px;
 }
 
 .lux-footer__muted {

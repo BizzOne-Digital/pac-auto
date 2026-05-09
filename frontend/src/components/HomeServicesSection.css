@@ -60,7 +60,7 @@
   transform: translateX(-50%);
   width: 40px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #dc2626, transparent);
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
 }
 
 .hss-title {
@@ -121,6 +121,29 @@
   transform: translateY(-8px) scale(1.02);
   border-color: rgba(255, 255, 255, 0.25);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+/* View Detail Button Styles */
+.hss-view-detail-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+.hss-view-detail-btn:hover {
+  background: #f0f0f0;
+  /* No transform - keeping button static */
 }
 
 .hss-animate-in {

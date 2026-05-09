@@ -268,55 +268,81 @@ return (
         </div>
         
         <div className="gallery-grid-cinematic">
-          {customizations.map((item, index) => (
-            <div 
-              key={item.id} 
-              className="gallery-item-cinematic"
-              style={{ '--item-index': index }}
-            >
-              <div className="gallery-frame">
-                <div className="gallery-shimmer-wrapper">
-                  <div className="gallery-shimmer-line" />
-                  <div className="gallery-shimmer-line" />
-                  <div className="gallery-shimmer-line" />
+          {customizations.map((item, index) => {
+            // Map customization IDs to service routes
+            const getServiceRoute = (id) => {
+              const routeMap = {
+                'vinyl-wrapping': '/services/vinyl-wrapping',
+                'detailing': '/services/detailing',
+                'paint-correction': '/services/paint-correction',
+                'ambient-lighting': '/services/ambient-lighting',
+                'starlights': '/services/starlight-headliner',
+                'dashcams': '/services/dashcam',
+                'carplay-installs': '/services/carplay-installation',
+                'ppf': '/services/paint-protection-film',
+                'ceramic-coating': '/services/ceramic-coating'
+              }
+              return routeMap[id] || '/services'
+            }
+
+            return (
+              <Link 
+                key={item.id}
+                to={getServiceRoute(item.id)}
+                className="gallery-item-link-cinematic"
+              >
+                <div 
+                  className="gallery-item-cinematic"
+                  style={{ '--item-index': index }}
+                >
+                  <div className="gallery-frame">
+                    <div className="gallery-shimmer-wrapper">
+                      <div className="gallery-shimmer-line" />
+                      <div className="gallery-shimmer-line" />
+                      <div className="gallery-shimmer-line" />
+                    </div>
+                    
+                    <img
+                      src={item.image.replace(/ /g, '%20')}
+                      alt={item.title}
+                      className="gallery-image-cinematic"
+                      loading="lazy"
+                      style={{ '--image-delay': `${index * 0.15}s` }}
+                      onLoad={(e) => {
+                        setTimeout(() => {
+                          e.target.classList.add('loaded')
+                        }, index * 150)
+                      }}
+                      onError={(e) => {
+                        e.target.src = '/ShineService.jpg'
+                        setTimeout(() => {
+                          e.target.classList.add('loaded')
+                        }, index * 150)
+                      }}
+                    />
+                    
+                    <div className="gallery-overlay-cinematic">
+                      {/* Removed hover text overlay */}
+                    </div>
+                    
+                    <div className="gallery-frame-border" />
+                    <div className="gallery-corner-decoration gallery-corner-tl" />
+                    <div className="gallery-corner-decoration gallery-corner-tr" />
+                    <div className="gallery-corner-decoration gallery-corner-bl" />
+                    <div className="gallery-corner-decoration gallery-corner-br" />
+                  </div>
+                  
+                  <div className="gallery-content">
+                    <h3 className="gallery-item-title">{item.title}</h3>
+                    <p className="gallery-item-description">{item.description}</p>
+                    <div className="gallery-item-btn-wrapper">
+                      <span className="gallery-view-detail-btn">View Detail</span>
+                    </div>
+                  </div>
                 </div>
-                
-                <img
-                  src={item.image.replace(/ /g, '%20')}
-                  alt={item.title}
-                  className="gallery-image-cinematic"
-                  loading="lazy"
-                  style={{ '--image-delay': `${index * 0.15}s` }}
-                  onLoad={(e) => {
-                    setTimeout(() => {
-                      e.target.classList.add('loaded')
-                    }, index * 150)
-                  }}
-                  onError={(e) => {
-                    e.target.src = '/ShineService.jpg'
-                    setTimeout(() => {
-                      e.target.classList.add('loaded')
-                    }, index * 150)
-                  }}
-                />
-                
-                <div className="gallery-overlay-cinematic">
-                  {/* Removed hover text overlay */}
-                </div>
-                
-                <div className="gallery-frame-border" />
-                <div className="gallery-corner-decoration gallery-corner-tl" />
-                <div className="gallery-corner-decoration gallery-corner-tr" />
-                <div className="gallery-corner-decoration gallery-corner-bl" />
-                <div className="gallery-corner-decoration gallery-corner-br" />
-              </div>
-              
-              <div className="gallery-content">
-                <h3 className="gallery-item-title">{item.title}</h3>
-                <p className="gallery-item-description">{item.description}</p>
-              </div>
-            </div>
-          ))}
+              </Link>
+            )
+          })}
         </div>
       </section>
 

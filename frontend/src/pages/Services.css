@@ -683,6 +683,7 @@
 
 .services-features {
   padding: 80px 20px 100px;
+  background: #ffffff;
   position: relative;
   z-index: 1;
   opacity: 0;
@@ -706,12 +707,13 @@
 .feature-item {
   text-align: center;
   padding: 30px 20px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 16px;
-  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(20px);
   animation: featureFadeIn 0.6s ease forwards;
 }
 
@@ -741,9 +743,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.05);
   border-radius: 12px;
-  color: #fff;
+  color: #000;
 }
 
 .feature-icon svg {
@@ -755,12 +757,13 @@
   font-size: 1rem;
   font-weight: 600;
   margin: 0 0 8px;
-  color: #fff;
+  color: #000000;
+  font-weight: 700;
 }
 
 .feature-item p {
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(0, 0, 0, 0.7);
   margin: 0;
 }
 
@@ -1188,7 +1191,7 @@
    ============================================ */
 
 .service-image-gallery {
-  padding: 4rem 2rem;
+  padding: 4rem 2rem 6rem;
   position: relative;
   z-index: 1;
   opacity: 0;
@@ -1288,15 +1291,6 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-.service-gallery-item:hover .view-detail-btn {
-  transform: translateY(0);
-}
-
-.view-detail-btn:hover {
-  background: #f0f0f0;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-}
 
 .gallery-shimmer {
   position: absolute;
@@ -1432,11 +1426,6 @@
   backdrop-filter: blur(10px);
 }
 
-.service-gallery-content .view-detail-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-2px);
-}
 
 /* Loading Animation */
 @keyframes fadeInUp {
@@ -1572,7 +1561,7 @@
 .service-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 40px;
   max-width: 1400px;
   margin: 0 auto;
 }

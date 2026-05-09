@@ -2243,6 +2243,34 @@
   transform: translateY(-2px);
 }
 
+/* Gallery View Detail Button Wrapper */
+.gallery-item-btn-wrapper {
+  margin-top: 0.5rem;
+  text-align: left;
+}
+
+.gallery-view-detail-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.gallery-view-detail-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  /* No transform - keeping button static */
+}
+
 /* Cinematic Animations */
 @keyframes cinematicFadeIn {
   from {
