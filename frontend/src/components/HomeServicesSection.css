@@ -100,15 +100,27 @@
 }
 
 /* Card Styles */
+.hss-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
 .hss-card {
-  background: linear-gradient(145deg, #1a1a1a 0%, #141414 100%);
+  background: rgba(45, 45, 45, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: 0;
-  transform: translateY(40px);
-  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.hss-card-link:hover .hss-card {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
 .hss-animate-in {

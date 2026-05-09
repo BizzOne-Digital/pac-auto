@@ -65,26 +65,44 @@ function useScrollAnimation(threshold = 0.2) {
 function ServiceCard({ service, index }) {
   const { ref, isVisible } = useScrollAnimation(0.15)
 
+  // Map service titles to their respective routes
+  const getServiceRoute = (title) => {
+    const routeMap = {
+      'Vinyl Wrapping': '/services/vinyl-wrapping',
+      'Paint Correction': '/services/paint-correction',
+      'Car Detailing': '/services/detailing',
+      'Ambient Lighting': '/services/ambient-lighting',
+      'Starlight Headliner': '/services/starlight-headliner',
+      'Dashcam Installation': '/services/dashcam'
+    }
+    return routeMap[title] || '/services'
+  }
+
   return (
-    <div
-      ref={ref}
-      className={`hss-card ${isVisible ? 'hss-animate-in' : ''}`}
-      style={{ animationDelay: `${index * 0.1}s` }}
+    <Link 
+      to={getServiceRoute(service.title)}
+      className="hss-card-link"
     >
-      <div className="hss-card-image-wrap">
-        <img
-          src={service.image}
-          alt={service.title}
-          className="hss-card-image"
-          loading="lazy"
-        />
-        <div className="hss-card-overlay" />
+      <div
+        ref={ref}
+        className={`hss-card ${isVisible ? 'hss-animate-in' : ''}`}
+        style={{ animationDelay: `${index * 0.1}s` }}
+      >
+        <div className="hss-card-image-wrap">
+          <img
+            src={service.image}
+            alt={service.title}
+            className="hss-card-image"
+            loading="lazy"
+          />
+          <div className="hss-card-overlay" />
+        </div>
+        <div className="hss-card-content">
+          <h3 className="hss-card-title">{service.title}</h3>
+          <p className="hss-card-description">{service.description}</p>
+        </div>
       </div>
-      <div className="hss-card-content">
-        <h3 className="hss-card-title">{service.title}</h3>
-        <p className="hss-card-description">{service.description}</p>
-      </div>
-    </div>
+    </Link>
   )
 }
 
