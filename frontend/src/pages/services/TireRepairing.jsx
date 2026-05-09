@@ -5,7 +5,7 @@ import './TireRepairing.css'
 function TireRepairing() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/dieselService.jpg')
+  const [serviceImage, setServiceImage] = useState('/TyreService.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function TireRepairing() {
           <div className="tr-hero-overlay" />
         </div>
         <div className="tr-hero-content">
-          <h1>Tire Repairing</h1>
-          <p>Safe and reliable tire repair services</p>
+          <h1 className="hero-heading-generic">Tire Repairing</h1>
+          <p className="hero-subtitle-generic">Tyre maintenance • Expert repair • Quality service</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function TireRepairing() {
 
             {/* Right Side Content */}
             <div className="tr-service-description-content">
-              <h2 className="tr-service-title">Tire Repairing</h2>
+              <h2 className="hero-heading-generic">Tire Repairing</h2>
               <p className="tr-service-short-description">
                 Safe and reliable tire repair services
               </p>

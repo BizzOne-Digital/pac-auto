@@ -5,7 +5,7 @@ import './PaintCorrection.css'
 function PaintCorrection() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/VehicleInspectionService.jpg')
+  const [serviceImage, setServiceImage] = useState('/PaintCorrection.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function PaintCorrection() {
           <div className="pc-hero-overlay" />
         </div>
         <div className="pc-hero-content">
-          <h1>Paint Correction</h1>
-          <p>Professional paint correction for a flawless finish</p>
+          <h1 className="hero-heading-generic">Paint Correction</h1>
+          <p className="hero-subtitle-generic">Paint restoration • Surface correction • Expert detailing</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function PaintCorrection() {
 
             {/* Right Side Content */}
             <div className="pc-service-description-content">
-              <h2 className="pc-service-title">Paint correction</h2>
+              <h2 className="hero-heading-generic">Paint Correction</h2>
               <p className="pc-service-short-description">
                 Provides a cleaner and smoother appearance
               </p>

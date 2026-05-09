@@ -5,7 +5,7 @@ import './VinylWrapping.css'
 function VinylWrapping() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/WashService.jpg')
+  const [serviceImage, setServiceImage] = useState('/vinnylwrapping.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function VinylWrapping() {
           <div className="vw-hero-overlay" />
         </div>
         <div className="vw-hero-content">
-          <h1>Vinyl Wrapping</h1>
-          <p>Professional vinyl wrapping services for unique vehicle transformation</p>
+          <h1 className="hero-heading-generic">Vinyl Wrapping</h1>
+          <p className="hero-subtitle-generic">Car transformation • Premium vinyl • Custom design</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function VinylWrapping() {
 
             {/* Right Side Content */}
             <div className="vw-service-description-content">
-              <h2 className="vw-service-title">Vinyl Wrapping</h2>
+              <h2 className="hero-heading-generic">Vinyl Wrapping</h2>
               <p className="vw-service-short-description">
                 Unique design that is formal and resilient to damage
               </p>

@@ -113,11 +113,6 @@
   z-index: 2;
 }
 
-.hero-title {
-  margin: 0 0 24px;
-  font-weight: 700;
-  line-height: 1.1;
-}
 
 .title-line {
   display: block;
@@ -171,15 +166,6 @@
   }
 }
 
-.hero-subtitle {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  color: rgb(255, 255, 255);
-  margin: 0;
-  opacity: 0;
-  animation: fadeInUp 0.8s ease forwards;
-  animation-delay: 0.7s;
-  letter-spacing: 0.05em;
-}
 
 @keyframes fadeInUp {
   from {
@@ -1399,6 +1385,57 @@
   font-size: 0.9rem;
   color: #aaa;
   line-height: 1.6;
+}
+
+/* Service Gallery Content - Always Visible */
+.service-gallery-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+  padding: 1.5rem;
+  color: #fff;
+  transform: translateY(0);
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.service-gallery-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 0.5rem 0;
+}
+
+.service-gallery-description {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.service-gallery-content .view-detail-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(10px);
+}
+
+.service-gallery-content .view-detail-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
 }
 
 /* Loading Animation */

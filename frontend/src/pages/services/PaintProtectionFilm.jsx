@@ -5,7 +5,7 @@ import './PaintProtectionFilm.css'
 function PaintProtectionFilm() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/Head light Restoration.jpg')
+  const [serviceImage, setServiceImage] = useState('/paint protection film glossy car surface close up.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function PaintProtectionFilm() {
           <div className="pp-hero-overlay" />
         </div>
         <div className="pp-hero-content">
-          <h1>Paint Protection Film</h1>
-          <p>Protect your car's paint with premium film</p>
+          <h1 className="hero-heading-generic">Paint Protection Film</h1>
+          <p className="hero-subtitle-generic">Paint protection • Ultimate defense • Expert installation</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function PaintProtectionFilm() {
 
             {/* Right Side Content */}
             <div className="pp-service-description-content">
-              <h2 className="pp-service-title">Paint Protection Film</h2>
+              <h2 className="hero-heading-generic">Paint Protection Film</h2>
               <p className="pp-service-short-description">
                 Protect your car's paint with premium film
               </p>

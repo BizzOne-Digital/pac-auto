@@ -5,7 +5,7 @@ import './CarDetailing.css'
 function CarDetailing() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/TyreService.jpg')
+  const [serviceImage, setServiceImage] = useState('/CarDetailing.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function CarDetailing() {
           <div className="cd-hero-overlay" />
         </div>
         <div className="cd-hero-content">
-          <h1>Car Detailing</h1>
-          <p>Professional car detailing services for a showroom finish</p>
+          <h1 className="hero-heading-generic">Car Detailing</h1>
+          <p className="hero-subtitle-generic">Interior cleaning • Exterior detailing • Professional service</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function CarDetailing() {
 
             {/* Right Side Content */}
             <div className="cd-service-description-content">
-              <h2 className="cd-service-title">Car detailing</h2>
+              <h2 className="hero-heading-generic">Car Detailing</h2>
               <p className="cd-service-short-description">
                 A deep clean and a new, restored look for your car
               </p>

@@ -5,7 +5,7 @@ import './SafetyCertification.css'
 function SafetyCertification() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/Nut & Bolt Servic.jpg')
+  const [serviceImage, setServiceImage] = useState('/safetyService.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function SafetyCertification() {
           <div className="sc-hero-overlay" />
         </div>
         <div className="sc-hero-content">
-          <h1>Safety Certification Service</h1>
-          <p>Certified safety you can rely on, every time you drive</p>
+          <h1 className="hero-heading-generic">Safety Certification</h1>
+          <p className="hero-subtitle-generic">Safety inspection • Certification standards • Expert evaluation</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function SafetyCertification() {
 
             {/* Right Side Content */}
             <div className="sc-service-description-content">
-              <h2 className="sc-service-title">Safety Certification Service</h2>
+              <h2 className="hero-heading-generic">Safety Certification</h2>
               <p className="sc-service-short-description">
                 Certified safety you can rely on, every time you drive
               </p>

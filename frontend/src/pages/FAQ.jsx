@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { FiPlus, FiMinus, FiHelpCircle, FiClock, FiMapPin, FiDroplet, FiTool, FiShield, FiCalendar } from 'react-icons/fi'
 import './FAQ.css'
+import '../styles/hero-headings.css'
 
 // Hook for scroll-triggered animations
 function useScrollAnimation(threshold = 0.2) {
@@ -189,13 +190,8 @@ function FAQ() {
           <div className="hero-icon">
             <FiHelpCircle size={48} />
           </div>
-          <h1 className="faq-hero__title">
-            <span className="title-line">Frequently Asked</span>
-            <span className="title-line">Questions</span>
-          </h1>
-          <p className="faq-hero__subtitle">
-            Everything you need to know about our premium automotive services
-          </p>
+          <h1 className="faq-hero__title">Frequently Asked Questions</h1>
+          <p className="faq-hero__subtitle">Quick answers • Common inquiries • Expert guidance</p>
         </div>
       </section>
 

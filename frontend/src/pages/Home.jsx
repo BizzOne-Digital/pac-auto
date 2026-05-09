@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { FiClock, FiUsers, FiTool, FiCalendar, FiPhone, FiMail, FiMapPin, FiChevronRight, FiStar, FiShield, FiAward, FiCheckCircle, FiEye } from 'react-icons/fi'
 import './Home.css'
 import './HomeGallery.css'
+import '../styles/hero-headings.css'
 import services from '../data/services'
 import customizations from '../data/customizations'
 
@@ -64,7 +65,7 @@ function AnimatedServiceCard({ service, direction, delay }) {
   )
 }
 
-const heroImages = ['/H1.jpg', '/H2.jpg', '/H3.jpg']
+const heroImages = ['/H3.jpg', '/H2.jpg', '/H1.jpg']
 
 const statsData = [
   { icon: FiClock, target: 65250, suffix: '+', label: 'Hours of Works' },
@@ -254,13 +255,8 @@ function Home() {
         {/* Enhanced Hero Content with Premium Animations */}
         <div className="hero-content-phantom-main-wrapper">
           <div className="hero-text-container-phantom-2024">
-            <h1 className="hero-heading-phantom-premium">
-              <span className="hero-title-line-phantom-first">Premium Car Care</span>
-              <span className="hero-title-line-phantom-second">& Mobile Detailing</span>
-            </h1>
-            <p className="hero-description-phantom-subtitle">
-              Mechanical Repairs • Customization • Professional Mobile Detailing
-            </p>
+            <h1 className="hero-title-premium-main">Premium Car Care & Mobile Detailing</h1>
+            <p className="hero-subtitle-premium-services">Mechanical Repairs • Customization • Professional Mobile Detailing</p>
           </div>
 
           <div className="hero-buttons-container-phantom-actions">

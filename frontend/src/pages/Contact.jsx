@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { FiPhone, FiMail, FiMapPin, FiSend, FiUser, FiMessageSquare } from 'react-icons/fi'
 import './Contact.css'
+import '../styles/hero-headings.css'
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -43,7 +44,7 @@ function Contact() {
     setLoading(true)
 
     try {
-      const response = await fetch('https://formspree.io/f/mykodgzg', {
+      const response = await fetch('https://formspree.io/f/xojrnqez', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -106,11 +107,9 @@ function Contact() {
       <section className="contact-hero">
         <div className="contact-hero__overlay" />
         <div className="contact-hero__content">
-          <h1 className="contact-hero__title">Get In Touch</h1>
-          <p className="contact-hero__subtitle">
-            We're here to help with your premium automotive care needs
-          </p>
-        </div>
+            <h1 className="contact-hero__title">Contact Us</h1>
+            <p className="contact-hero__subtitle">Get in touch • Schedule service • Expert advice</p>
+          </div>
       </section>
 
       {/* Main Contact Section */}

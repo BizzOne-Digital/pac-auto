@@ -1,5 +1,5 @@
 // Formspree Configuration
-export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mykodgzg'
+export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xojrnqez'
 
 // Instructions for setting up Formspree:
 /*

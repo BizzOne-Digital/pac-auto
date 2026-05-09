@@ -5,7 +5,7 @@ import './Dashcam.css'
 function Dashcam() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/service3.jpg')
+  const [serviceImage, setServiceImage] = useState('/car dashcam installation dashboard view modern car tech.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function Dashcam() {
           <div className="dc-hero-overlay" />
         </div>
         <div className="dc-hero-content">
-          <h1>Dashcam</h1>
-          <p>Drive with proof, safety, and peace of mind</p>
+          <h1 className="hero-heading-generic">Dashcam Installation</h1>
+          <p className="hero-subtitle-generic">Safety recording • Advanced security • Expert installation</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function Dashcam() {
 
             {/* Right Side Content */}
             <div className="dc-service-description-content">
-              <h2 className="dc-service-title">Dashcam</h2>
+              <h2 className="hero-heading-generic">Dashcam Installation</h2>
               <p className="dc-service-short-description">
                 Drive with proof, safety, and peace of mind
               </p>

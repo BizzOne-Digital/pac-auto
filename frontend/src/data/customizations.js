@@ -3,31 +3,31 @@ const customizations = [
     id: 'vinyl-wrapping',
     title: 'Vinyl Wrapping',
     description: 'Premium wraps that transform color and protect original paint.',
-    image: '/paint protection film glossy car surface close up.jpg',
+    image: '/vinnylwrapping.jpg',
   },
   {
     id: 'detailing',
     title: 'Detailing',
     description: 'Deep interior and exterior detailing with showroom-level finish.',
-    image: '/mobile car detailing driveway luxury car wash foam.jpg',
+    image: '/CarDetailing.jpg',
   },
   {
     id: 'paint-correction',
     title: 'Paint Correction',
     description: 'Remove swirls and restore mirror-like paint clarity.',
-    image: '/car paint correction polishing swirl removal before after.jpg',
+    image: '/PaintCorrection.jpg',
   },
   {
     id: 'ambient-lighting',
     title: 'Ambient Lighting',
     description: 'Modern custom cabin lighting for a luxury night-drive look.',
-    image: '/car interior ambient lighting neon luxury night.jpg',
+    image: '/ambientLighting.jpg',
   },
   {
     id: 'starlights',
     title: 'Starlights',
     description: 'Premium starlight headliner installation with elegant patterns.',
-    image: '/car roof starlight interior rolls royce style lights.jpg',
+    image: '/starLight.jpg',
   },
   {
     id: 'dashcams',
@@ -51,7 +51,7 @@ const customizations = [
     id: 'ceramic-coating',
     title: 'Ceramic Coating',
     description: 'Hydrophobic ceramic finish for gloss, depth, and protection.',
-    image: '/ShineService.jpg',
+    image: '/ceramicCoating.jpg',
   },
 ]
 

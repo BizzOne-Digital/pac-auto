@@ -5,7 +5,7 @@ import './CeramicCoating.css'
 function CeramicCoating() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/head light restoration before after view.jpg')
+  const [serviceImage, setServiceImage] = useState('/ceramicCoating.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function CeramicCoating() {
           <div className="cc-hero-overlay" />
         </div>
         <div className="cc-hero-content">
-          <h1>Ceramic Coating</h1>
-          <p>Long-lasting shine and protection for your vehicle</p>
+          <h1 className="hero-heading-generic">Ceramic Coating</h1>
+          <p className="hero-subtitle-generic">Paint protection • Ceramic shine • Expert application</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function CeramicCoating() {
 
             {/* Right Side Content */}
             <div className="cc-service-description-content">
-              <h2 className="cc-service-title">Ceramic Coating</h2>
+              <h2 className="hero-heading-generic">Ceramic Coating</h2>
               <p className="cc-service-short-description">
                 Long-lasting shine and protection, every time you drive
               </p>

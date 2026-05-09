@@ -1,4 +1,5 @@
 import './MobileDetailing.css'
+import '../styles/hero-headings.css'
 import BookingForm from '../components/BookingForm'
 
 function MobileDetailing() {
@@ -8,8 +9,8 @@ function MobileDetailing() {
         <div className="booking-hero__bg" aria-hidden="true" />
         <div className="booking-hero__overlay" aria-hidden="true" />
         <div className="booking-hero__inner">
-          <h1>Book Your Mobile Detailing Service</h1>
-          <p>We come to your location – professional car care at your doorstep</p>
+          <h1 className="booking-hero__title">Book Now</h1>
+          <p className="booking-hero__subtitle">Mobile detailing • On-site service • Professional care</p>
         </div>
       </section>
 

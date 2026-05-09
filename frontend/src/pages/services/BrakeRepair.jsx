@@ -24,8 +24,8 @@ function BrakeRepair() {
           <div className="br-hero-overlay" />
         </div>
         <div className="br-hero-content">
-          <h1>Brake Repair</h1>
-          <p>Safe stopping power you can trust, every time you drive</p>
+          <h1 className="hero-heading-generic">Brake Repair</h1>
+          <p className="hero-subtitle-generic">Brake safety • Stopping power • Expert service</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function BrakeRepair() {
 
             {/* Right Side Content */}
             <div className="br-service-description-content">
-              <h2 className="br-service-title">Brake Repair</h2>
+              <h2 className="hero-heading-generic">Brake Repair</h2>
               <p className="br-service-short-description">
                 Safe stopping power you can trust, every time you drive
               </p>

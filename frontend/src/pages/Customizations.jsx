@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import './Customizations.css'
+import '../styles/hero-headings.css'
 import customizations from '../data/customizations'
 
 function Customizations() {
@@ -47,16 +49,9 @@ return (
             <span>Premium Studio</span>
           </div>
           
-          <h1 className="hero-title-cinematic">
-            <span className="title-word title-word-1">Luxury</span>
-            <span className="title-word title-word-2">Car</span>
-            <span className="title-word title-word-3">Customizations</span>
-          </h1>
-          
-          <p className="hero-subtitle-cinematic">
-            Transform your vehicle into a masterpiece
-          </p>
-          
+          <h1 className="hero-title-customization">Vehicle Customization</h1>
+          <p className="hero-subtitle-customization">Premium modifications • Expert installation • Custom designs</p>
+                    
           <div className="hero-stats">
             <div className="stat-item">
               <span className="stat-number">50+</span>
@@ -306,17 +301,7 @@ return (
                 />
                 
                 <div className="gallery-overlay-cinematic">
-                  <div className="overlay-content">
-                    <h3 className="overlay-title">{item.title}</h3>
-                    <p className="overlay-description">{item.description}</p>
-                    <div className="overlay-action">
-                      <span>View Details</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </div>
-                  </div>
+                  {/* Removed hover text overlay */}
                 </div>
                 
                 <div className="gallery-frame-border" />
@@ -326,7 +311,7 @@ return (
                 <div className="gallery-corner-decoration gallery-corner-br" />
               </div>
               
-              <div className="gallery-info">
+              <div className="gallery-content">
                 <h3 className="gallery-item-title">{item.title}</h3>
                 <p className="gallery-item-description">{item.description}</p>
               </div>

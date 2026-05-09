@@ -5,7 +5,7 @@ import './StarlightHeadliner.css'
 function StarlightHeadliner() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/service4.jpg')
+  const [serviceImage, setServiceImage] = useState('/starLight.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function StarlightHeadliner() {
           <div className="sh-hero-overlay" />
         </div>
         <div className="sh-hero-content">
-          <h1>Starlight Headliner</h1>
-          <p>Add a starry night sky to your car's ceiling</p>
+          <h1 className="hero-heading-generic">Starlight Headliner</h1>
+          <p className="hero-subtitle-generic">Luxury lighting • Star installation • Premium design</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function StarlightHeadliner() {
 
             {/* Right Side Content */}
             <div className="sh-service-description-content">
-              <h2 className="sh-service-title">Starlight Headliner</h2>
+              <h2 className="hero-heading-generic">Starlight Headliner</h2>
               <p className="sh-service-short-description">
                 Add a starry night sky to your car's ceiling
               </p>

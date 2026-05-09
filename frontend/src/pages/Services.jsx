@@ -1,55 +1,56 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import './Services.css'
+import '../styles/hero-headings.css'
 
 const CAROUSEL_SERVICES = [
   {
     id: 1,
-    title: 'Premium Detailing',
-    description: 'Complete automotive detailing with paint correction, ceramic coating, and showroom-quality finish for lasting protection.',
-    image: '/Serive1.jpg',
+    title: 'Vinyl Wrapping',
+    description: 'Premium car transformation with custom vinyl designs for a unique and protected finish.',
+    image: '/vinnylwrapping.jpg',
     tag: 'Most Popular',
-    features: ['Ceramic Coating', 'Paint Correction', 'Interior Deep Clean', 'Leather Treatment']
+    features: ['Custom Designs', 'Paint Protection', 'Color Change', 'Professional Installation']
   },
   {
     id: 2,
-    title: 'Engine Diagnostics',
-    description: 'Advanced engine diagnostics with OBD-II scanners and detailed performance reports for optimal vehicle performance.',
-    image: '/serivce2.jpg',
+    title: 'Paint Correction',
+    description: 'Professional paint restoration and surface correction for showroom-quality finish.',
+    image: '/PaintCorrection.jpg',
     tag: 'Expert Service',
-    features: ['ECU Tuning', 'Performance Analysis', 'Fault Detection', 'Fuel System Check']
+    features: ['Swirl Removal', 'Scratch Correction', 'Gloss Enhancement', 'Surface Restoration']
   },
   {
     id: 3,
-    title: 'Performance Tuning',
-    description: 'Professional performance enhancement with custom ECU mapping and dyno testing for maximum power gains.',
-    image: '/ShineService.jpg',
-    tag: 'High Performance',
-    features: ['Dyno Testing', 'ECU Mapping', 'Exhaust Systems', 'Suspension Setup']
+    title: 'Car Detailing',
+    description: 'Complete interior and exterior detailing service for showroom-level perfection.',
+    image: '/CarDetailing.jpg',
+    tag: 'Premium Service',
+    features: ['Interior Deep Clean', 'Exterior Polish', 'Leather Treatment', 'Showroom Finish']
   },
   {
     id: 4,
-    title: 'Protection Packages',
-    description: 'Complete vehicle protection with PPF, ceramic coating, and window tinting for long-term durability.',
+    title: 'Paint Protection Film',
+    description: 'Ultimate paint protection with transparent film against chips and environmental damage.',
     image: '/paint protection film glossy car surface close up.jpg',
     tag: 'Protection',
-    features: ['PPF Installation', 'Ceramic Coating', 'Window Tinting', 'Undercoating']
+    features: ['PPF Installation', 'Self-Healing Film', 'Invisible Protection', 'Long-term Durability']
   },
   {
     id: 5,
-    title: 'Headlight Restoration',
-    description: 'Professional headlight restoration to remove oxidation and improve nighttime visibility and safety.',
-    image: '/head light restoration before after view.jpg',
-    tag: 'Restoration',
-    features: ['Oxidation Removal', 'Clarity Restoration', 'UV Protection', 'Night Vision Improvement']
+    title: 'Ceramic Coating',
+    description: 'Advanced paint protection and shine with hydrophobic ceramic coating technology.',
+    image: '/ceramicCoating.jpg',
+    tag: 'High Performance',
+    features: ['Hydrophobic Protection', 'Gloss Enhancement', 'Chemical Resistance', 'Easy Maintenance']
   },
   {
     id: 6,
-    title: 'Brake System Service',
-    description: 'Complete brake service with inspection, pad replacement, and fluid flush for optimal stopping power.',
-    image: '/BrakeSysytemService.jpg',
-    tag: 'Safety Critical',
-    features: ['Complete Inspection', 'Pad & Rotor Service', 'Fluid Flush', 'Performance Testing']
+    title: 'Ambient Lighting',
+    description: 'Custom interior LED lighting solutions for enhanced vehicle aesthetics and ambiance.',
+    image: '/ambientLighting.jpg',
+    tag: 'Customization',
+    features: ['LED Installation', 'Color Options', 'Remote Control', 'Professional Setup']
   },
 ]
 
@@ -143,15 +144,220 @@ function Services() {
           <div className="hero-overlay" />
         </div>
         <div className="services-hero__content">
-          <h1 className="hero-title">
-            <span className="title-line title-line-1">Premium</span>
-            <span className="title-line title-line-2">Auto Services</span>
-          </h1>
-          <p className="hero-subtitle">Excellence in every detail. Luxury care for your vehicle.</p>
-        </div>
+            <h1 className="services-hero__title">Our Premium Services</h1>
+            <p className="services-hero__subtitle">Professional automotive care • Expert solutions • Exceptional quality</p>
+          </div>
         <div className="scroll-indicator">
           <div className="mouse">
             <div className="wheel" />
+          </div>
+        </div>
+      </section>
+
+      
+      {/* Feature Grid Below Carousel */}
+      <section className={`services-features ${isLoaded ? 'loaded' : ''}`}>
+        <div className="features-grid">
+          <div className="feature-item">
+            <div className="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h4>24/7 Service</h4>
+            <p>Round the clock availability</p>
+          </div>
+          <div className="feature-item">
+            <div className="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h4>Premium Quality</h4>
+            <p>Best products and techniques</p>
+          </div>
+          <div className="feature-item">
+            <div className="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M9 12l2 2 4-4" />
+                <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3" />
+                <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3" />
+              </svg>
+            </div>
+            <h4>Certified Experts</h4>
+            <p>Trained professionals</p>
+          </div>
+          <div className="feature-item">
+            <div className="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h4>Secure Service</h4>
+            <p>Your vehicle is protected</p>
+          </div>
+        </div>
+      </section>
+      {/* Service Image Gallery with Loading Effects */}
+      <section className={`service-image-gallery ${isLoaded ? 'loaded' : ''}`}>
+        <div className="gallery-header">
+          <h2>Our Services</h2>
+          <p>Explore our premium services and transformations</p>
+        </div>
+        <div className="service-gallery-grid">
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/vinnylwrapping.jpg" alt="Vinyl Wrapping" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Vinyl Wrapping</h3>
+                <p className="service-gallery-description">Premium car transformation with custom vinyl designs</p>
+                <Link to="/services/vinyl-wrapping" state={{ image: '/vinnylwrapping.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/PaintCorrection.jpg" alt="Paint Correction" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Paint Correction</h3>
+                <p className="service-gallery-description">Professional paint restoration and surface correction</p>
+                <Link to="/services/paint-correction" state={{ image: '/PaintCorrection.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/CarDetailing.jpg" alt="Car Detailing" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Car Detailing</h3>
+                <p className="service-gallery-description">Professional interior and exterior detailing service</p>
+                <Link to="/services/detailing" state={{ image: '/CarDetailing.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/ambientLighting.jpg" alt="Ambient Lighting" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Ambient Lighting</h3>
+                <p className="service-gallery-description">Custom interior LED lighting solutions</p>
+                <Link to="/services/ambient-lighting" state={{ image: '/ambientLighting.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/starLight.jpg" alt="Starlight Headliner" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Starlight Headliner</h3>
+                <p className="service-gallery-description">Luxury ceiling starlight installation</p>
+                <Link to="/services/starlight-headliner" state={{ image: '/starLight.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/car dashcam installation dashboard view modern car tech.jpg" alt="Dashcam Installation" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Dashcam Installation</h3>
+                <p className="service-gallery-description">Advanced safety and security recording system</p>
+                <Link to="/services/dashcam" state={{ image: '/car dashcam installation dashboard view modern car tech.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/carplay installation touchscreen dashboard modern car interior.jpg" alt="CarPlay Installation" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">CarPlay Installation</h3>
+                <p className="service-gallery-description">Seamless smartphone integration in your car</p>
+                <Link to="/services/carplay-installation" state={{ image: '/carplay installation touchscreen dashboard modern car interior.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/BrakeSysytemService.jpg" alt="Brake System Service" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Brake System Service</h3>
+                <p className="service-gallery-description">Professional brake system inspection and service</p>
+                <Link to="/services/brake-repair" state={{ image: '/BrakeSysytemService.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/TyreService.jpg" alt="Tire Repairing" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Tire Repairing</h3>
+                <p className="service-gallery-description">Expert tyre services and maintenance</p>
+                <Link to="/services/tire-repairing" state={{ image: '/TyreService.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/dieselService.jpg" alt="Oil Change" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Oil Change</h3>
+                <p className="service-gallery-description">Smooth engine performance in every drive</p>
+                <Link to="/services/oil-change" state={{ image: '/dieselService.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/ceramicCoating.jpg" alt="Ceramic Coating" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Ceramic Coating</h3>
+                <p className="service-gallery-description">Advanced paint protection and shine</p>
+                <Link to="/services/ceramic-coating" state={{ image: '/ceramicCoating.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/paint protection film glossy car surface close up.jpg" alt="Paint Protection Film" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Paint Protection Film</h3>
+                <p className="service-gallery-description">Ultimate paint protection solution</p>
+                <Link to="/services/paint-protection-film" state={{ image: '/paint protection film glossy car surface close up.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/Interior deep cleaning.jpg" alt="Interior Cleaning" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Interior Cleaning</h3>
+                <p className="service-gallery-description">Deep interior cleaning and sanitization service</p>
+                <Link to="/services/detailing" state={{ image: '/Interior deep cleaning.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/mobile car detailing driveway luxury car wash foam.jpg" alt="Mobile Detailing" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Mobile Detailing</h3>
+                <p className="service-gallery-description">Mobile detailing service at your location</p>
+                <Link to="/services/detailing" state={{ image: '/mobile car detailing driveway luxury car wash foam.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
+          </div>
+          <div className="service-gallery-item">
+            <div className="service-gallery-image-wrapper">
+              <img src="/safetyService.jpg" alt="Safety Certification" className="service-gallery-image" />
+              <div className="service-gallery-content">
+                <h3 className="service-gallery-title">Safety Certification</h3>
+                <p className="service-gallery-description">Complete vehicle safety inspection and certification</p>
+                <Link to="/services/safety-certification" state={{ image: '/safetyService.jpg' }} className="view-detail-btn">View Detail</Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -166,7 +372,7 @@ function Services() {
       >
         {/* Section Header */}
         <div className="carousel-header">
-          <h2 className="carousel-title">Our Services</h2>
+          <h2 className="carousel-title">Our Services Gallery</h2>
           <div className="title-accent" />
         </div>
 
@@ -220,7 +426,7 @@ function Services() {
 
                     {/* Content */}
                     <div className="services-carousel-content">
-                      <h3 className="services-carousel-title">{service.title}</h3>
+                      <h3 className="services-carousel-title">Our Services</h3>
                       <p className="services-carousel-description">{service.description}</p>
                       
                       {/* Features List */}
@@ -276,228 +482,6 @@ function Services() {
               animationDuration: '4s'
             }} 
           />
-        </div>
-      </section>
-
-      {/* Feature Grid Below Carousel */}
-      <section className={`services-features ${isLoaded ? 'loaded' : ''}`}>
-        <div className="features-grid">
-          <div className="feature-item">
-            <div className="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-            </div>
-            <h4>24/7 Service</h4>
-            <p>Round the clock availability</p>
-          </div>
-          <div className="feature-item">
-            <div className="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                <path d="M2 17l10 5 10-5" />
-                <path d="M2 12l10 5 10-5" />
-              </svg>
-            </div>
-            <h4>Premium Quality</h4>
-            <p>Best products and techniques</p>
-          </div>
-          <div className="feature-item">
-            <div className="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M9 12l2 2 4-4" />
-                <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3" />
-                <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3" />
-              </svg>
-            </div>
-            <h4>Certified Experts</h4>
-            <p>Trained professionals</p>
-          </div>
-          <div className="feature-item">
-            <div className="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </div>
-            <h4>Secure Service</h4>
-            <p>Your vehicle is protected</p>
-          </div>
-        </div>
-      </section>
-      {/* Service Image Gallery with Loading Effects */}
-      <section className={`service-image-gallery ${isLoaded ? 'loaded' : ''}`}>
-        <div className="gallery-header">
-          <h2>Our Service Gallery</h2>
-          <p>Explore our premium services and transformations</p>
-        </div>
-        <div className="service-gallery-grid">
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/vinyl-wrapping" state={{ image: '/WashService.jpg' }}>
-                <img src="/WashService.jpg" alt="Car Wash Service" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Professional car washing with premium foam and hand dry</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/paint-correction" state={{ image: '/VehicleInspectionService.jpg' }}>
-                <img src="/VehicleInspectionService.jpg" alt="Vehicle Inspection" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Comprehensive vehicle inspection and diagnostics</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/detailing" state={{ image: '/TyreService.jpg' }}>
-                <img src="/TyreService.jpg" alt="Tyre Service" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Expert tyre fitting, balancing and alignment services</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/ambient-lighting" state={{ image: '/ShineService.jpg' }}>
-                <img src="/ShineService.jpg" alt="Shine Service" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Premium polishing for showroom shine finish</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/starlight-headliner" state={{ image: '/service4.jpg' }}>
-                <img src="/service4.jpg" alt="Service 4" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Complete interior and exterior detailing package</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/dashcam" state={{ image: '/service3.jpg' }}>
-                <img src="/service3.jpg" alt="Service 3" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Advanced paint protection and ceramic coating</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/carplay-installation" state={{ image: '/Serive1.jpg' }}>
-                <img src="/Serive1.jpg" alt="Service 1" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Luxury car detailing with precision care</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/brake-repair" state={{ image: '/BrakeSysytemService.jpg' }}>
-                <img src="/BrakeSysytemService.jpg" alt="Brake System Service" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Professional brake system inspection and service</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/tire-repairing" state={{ image: '/dieselService.jpg' }}>
-                <img src="/dieselService.jpg" alt="Diesel Service" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Specialized diesel engine maintenance and repair</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/oil-change" state={{ image: '/EngineService.jpg' }}>
-                <img src="/EngineService.jpg" alt="Engine Service" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Complete engine diagnostics and performance tuning</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/ceramic-coating" state={{ image: '/head light restoration before after view.jpg' }}>
-                <img src="/head light restoration before after view.jpg" alt="Headlight Restoration" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Headlight restoration for improved visibility</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/paint-protection-film" state={{ image: '/Head light Restoration.jpg' }}>
-                <img src="/Head light Restoration.jpg" alt="Headlight Service" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Professional headlight cleaning and polishing</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/detailing" state={{ image: '/Interior deep cleaning.jpg' }}>
-                <img src="/Interior deep cleaning.jpg" alt="Interior Cleaning" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Deep interior cleaning and sanitization service</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/detailing" state={{ image: '/mobile car detailing driveway luxury car wash foam.jpg' }}>
-                <img src="/mobile car detailing driveway luxury car wash foam.jpg" alt="Mobile Detailing" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Mobile detailing service at your location</p>
-          </div>
-          <div className="service-gallery-item">
-            <div className="service-gallery-image-wrapper">
-              <Link to="/services/safety-certification" state={{ image: '/Nut & Bolt Servic.jpg' }}>
-                <img src="/Nut & Bolt Servic.jpg" alt="Nut and Bolt Service" className="service-gallery-image" />
-                <div className="service-gallery-overlay">
-                  <button className="view-detail-btn">View Detail</button>
-                </div>
-              </Link>
-            </div>
-            <p className="service-gallery-description">Comprehensive nut and bolt inspection service</p>
-          </div>
         </div>
       </section>
 

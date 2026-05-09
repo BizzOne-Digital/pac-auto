@@ -5,39 +5,39 @@ import './HomeServicesSection.css'
 const homeServices = [
   {
     id: 1,
-    title: 'Premium Car Wash',
-    description: 'Professional hand washing with premium foam and careful drying for a spotless finish.',
-    image: '/WashService.jpg'
+    title: 'Vinyl Wrapping',
+    description: 'Premium car transformation with custom vinyl designs for a unique look.',
+    image: '/vinnylwrapping.jpg'
   },
   {
     id: 2,
-    title: 'Vehicle Inspection',
-    description: 'Comprehensive multi-point inspection and diagnostics to keep your vehicle running smoothly.',
-    image: '/VehicleInspectionService.jpg'
+    title: 'Paint Correction',
+    description: 'Professional paint restoration and surface correction for showroom finish.',
+    image: '/PaintCorrection.jpg'
   },
   {
     id: 3,
-    title: 'Tyre Services',
-    description: 'Expert tyre fitting, wheel balancing, and alignment for optimal road performance.',
-    image: '/TyreService.jpg'
+    title: 'Car Detailing',
+    description: 'Professional interior and exterior detailing service for complete vehicle care.',
+    image: '/CarDetailing.jpg'
   },
   {
     id: 4,
-    title: 'Showroom Shine',
-    description: 'Premium polishing and waxing treatment that brings back your car\'s original showroom glow.',
-    image: '/ShineService.jpg'
+    title: 'Ambient Lighting',
+    description: 'Custom interior LED lighting solutions for enhanced vehicle aesthetics.',
+    image: '/ambientLighting.jpg'
   },
   {
     id: 5,
-    title: 'Engine Diagnostics',
-    description: 'Advanced computer diagnostics and performance tuning for maximum engine efficiency.',
-    image: '/EngineService.jpg'
+    title: 'Starlight Headliner',
+    description: 'Luxury ceiling starlight installation for premium interior ambiance.',
+    image: '/starLight.jpg'
   },
   {
     id: 6,
-    title: 'Brake System Service',
-    description: 'Complete brake inspection, pad replacement, and fluid service for your safety.',
-    image: '/BrakeSysytemService.jpg'
+    title: 'Dashcam Installation',
+    description: 'Advanced safety and security recording system for complete driving protection.',
+    image: '/car dashcam installation dashboard view modern car tech.jpg'
   }
 ]
 

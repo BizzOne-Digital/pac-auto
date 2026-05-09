@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { FiMapPin, FiPhone, FiMail, FiClock, FiAward, FiUsers, FiTarget, FiEye, FiCheckCircle } from 'react-icons/fi'
 import './About.css'
 import './Services.css'
+import '../styles/hero-headings.css'
 
 // Hook for scroll-triggered animations
 function useScrollAnimation(threshold = 0.2) {
@@ -106,14 +107,9 @@ function About() {
       <section className="about-hero">
         <div className="about-hero__overlay" />
         <div className="about-hero__content">
-          <h1 className="about-hero__title">
-            <span className="title-line">About Phantom</span>
-            <span className="title-line">Auto Centre</span>
-          </h1>
-          <p className="about-hero__subtitle">
-            Premium automotive care where precision meets passion
-          </p>
-        </div>
+            <h1 className="about-hero__title">About Phantom Auto Centre</h1>
+            <p className="about-hero__subtitle">Premium automotive care where precision meets passion</p>
+          </div>
       </section>
 
       {/* About Intro Section */}

@@ -19,6 +19,9 @@ function Footer() {
             <p className="lux-footer__tagline">
               PHANTOM AUTO CENTER 
             </p>
+            <p className="lux-footer__description">
+              Your premier destination for luxury car care and customization. We provide exceptional automotive services with attention to detail and quality craftsmanship.
+            </p>
           </section>
 
           <nav className="lux-footer__col" aria-label="Quick links">
@@ -63,109 +66,86 @@ function Footer() {
           </nav>
 
           <section className="lux-footer__col" aria-label="Services list">
-            <div className="lux-footer__title">Services</div>
-            <ul className="lux-footer__list">
-              <li>
-                <Link className="lux-footer__link" to="/services/vinyl-wrapping">
-                  <FiArrowUpRight aria-hidden="true" /> Vinyl Wrapping
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/paint-correction">
-                  <FiArrowUpRight aria-hidden="true" /> Paint Correction
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/detailing">
-                  <FiArrowUpRight aria-hidden="true" /> Car Detailing
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/ambient-lighting">
-                  <FiArrowUpRight aria-hidden="true" /> Ambient Lighting
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/starlight-headliner">
-                  <FiArrowUpRight aria-hidden="true" /> Starlight Headliner
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/dashcam">
-                  <FiArrowUpRight aria-hidden="true" /> Dashcam Installation
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/carplay-installation">
-                  <FiArrowUpRight aria-hidden="true" /> CarPlay Installation
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/paint-protection-film">
-                  <FiArrowUpRight aria-hidden="true" /> Paint Protection Film
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/ceramic-coating">
-                  <FiArrowUpRight aria-hidden="true" /> Ceramic Coating
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/tire-repairing">
-                  <FiArrowUpRight aria-hidden="true" /> Tire Repairing
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/brake-repair">
-                  <FiArrowUpRight aria-hidden="true" /> Brake Repair
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/oil-change">
-                  <FiArrowUpRight aria-hidden="true" /> Oil Change
-                </Link>
-              </li>
-              <li>
-                <Link className="lux-footer__link" to="/services/safety-certification">
-                  <FiArrowUpRight aria-hidden="true" /> Safety Certification
-                </Link>
-              </li>
-            </ul>
+            <div className="lux-footer__services-grid">
+              <div className="lux-footer__title">Services</div>
+              <ul className="lux-footer__list">
+                <li>
+                  <Link className="lux-footer__link" to="/services/vinyl-wrapping">
+                    <FiArrowUpRight aria-hidden="true" /> Vinyl Wrap
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/paint-correction">
+                    <FiArrowUpRight aria-hidden="true" /> Paint Correction
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/detailing">
+                    <FiArrowUpRight aria-hidden="true" /> Detailing
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/ambient-lighting">
+                    <FiArrowUpRight aria-hidden="true" /> Ambient Light
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/starlight-headliner">
+                    <FiArrowUpRight aria-hidden="true" /> Starlight
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/dashcam">
+                    <FiArrowUpRight aria-hidden="true" /> Dashcam
+                  </Link>
+                </li>
+              </ul>
+              <ul className="lux-footer__list">
+                <li>
+                  <Link className="lux-footer__link" to="/services/carplay-installation">
+                    <FiArrowUpRight aria-hidden="true" /> CarPlay
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/paint-protection-film">
+                    <FiArrowUpRight aria-hidden="true" /> Paint Film
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/ceramic-coating">
+                    <FiArrowUpRight aria-hidden="true" /> Ceramic Coating
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/tire-repairing">
+                    <FiArrowUpRight aria-hidden="true" /> Tire Repair
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/brake-repair">
+                    <FiArrowUpRight aria-hidden="true" /> Brake Repair
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/oil-change">
+                    <FiArrowUpRight aria-hidden="true" /> Oil Change
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lux-footer__link" to="/services/safety-certification">
+                    <FiArrowUpRight aria-hidden="true" /> Safety Cert
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </section>
 
           <section className="lux-footer__col" aria-label="Contact">
-            <div className="lux-footer__title">Contact</div>
-            <div className="lux-footer__contact-info">
-              <div className="contact-item">
-                <div className="contact-icon">
-                  <FiPhone size={16} />
-                </div>
-                <div className="contact-text">
-                  <a href="tel:905-299-9267" className="contact-link">
-                    905-299-9267
-                  </a>
-                </div>
-              </div>
-              <div className="contact-item">
-                <div className="contact-icon">
-                  <FiMail size={16} />
-                </div>
-                <div className="contact-text">
-                  <a href="mailto:info@phantomautocenter.com" className="contact-link">
-                    info@phantomautocenter.com
-                  </a>
-                </div>
-              </div>
-              <div className="contact-item">
-                <div className="contact-icon">
-                  <FiMapPin size={16} />
-                </div>
-                <div className="contact-text">
-                  <span className="contact-link">
-                    345 Wyecroft Road Unit 5 & 6
-                  </span>
-                </div>
-              </div>
+            <div className="lux-footer__title">Contact Info</div>
+            <div className="lux-footer__contact-details">
+              <p><strong>Phone:</strong> <a href="tel:905-299-9267">905-299-9267</a></p>
+              <p><strong>Email:</strong> <a href="mailto:info@phantomautocenter.com">info@phantomautocenter.com</a></p>
+              <p><strong>Address:</strong> 345 Wyecroft Road Unit 5 & 6</p>
             </div>
           </section>
         </div>

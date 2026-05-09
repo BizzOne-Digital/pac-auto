@@ -5,7 +5,7 @@ import './CarPlayInstallation.css'
 function CarPlayInstallation() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/Serive1.jpg')
+  const [serviceImage, setServiceImage] = useState('/carplay installation touchscreen dashboard modern car interior.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function CarPlayInstallation() {
           <div className="cp-hero-overlay" />
         </div>
         <div className="cp-hero-content">
-          <h1>CarPlay Installation</h1>
-          <p>Upgrade your car with Apple CarPlay integration</p>
+          <h1 className="hero-heading-generic">CarPlay Installation</h1>
+          <p className="hero-subtitle-generic">Smart integration • Premium audio • Expert installation</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function CarPlayInstallation() {
 
             {/* Right Side Content */}
             <div className="cp-service-description-content">
-              <h2 className="cp-service-title">CarPlay Installation</h2>
+              <h2 className="hero-heading-generic">CarPlay Installation</h2>
               <p className="cp-service-short-description">
                 Upgrade your car with Apple CarPlay integration
               </p>

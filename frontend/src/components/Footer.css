@@ -64,6 +64,61 @@ section.lux-footer__brand {
   max-width: 40ch;
 }
 
+.lux-footer__tagline {
+    margin-top: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.lux-footer__description {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 300px;
+    text-align: center;
+}
+
+.lux-footer__services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.lux-footer__services-grid .lux-footer__title {
+    text-align: center;
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+}
+
+.lux-footer__contact-details {
+    line-height: 1.8;
+}
+
+.lux-footer__contact-details p {
+    margin: 8px 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.lux-footer__contact-details strong {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+}
+
+.lux-footer__contact-details a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.lux-footer__contact-details a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
 .lux-footer__col {
   min-width: 0;
 }

@@ -5,7 +5,7 @@ import './AmbientLighting.css'
 function AmbientLighting() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/ShineService.jpg')
+  const [serviceImage, setServiceImage] = useState('/ambientLighting.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function AmbientLighting() {
           <div className="al-hero-overlay" />
         </div>
         <div className="al-hero-content">
-          <h1>Ambient Lighting</h1>
-          <p>Soft lighting that changes inside look of your car</p>
+          <h1 className="hero-heading-generic">Ambient Lighting</h1>
+          <p className="hero-subtitle-generic">Interior lighting • Custom solutions • Premium installation</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ function AmbientLighting() {
 
             {/* Right Side Content */}
             <div className="al-service-description-content">
-              <h2 className="al-service-title">Ambient Lighting</h2>
+              <h2 className="hero-heading-generic">Ambient Lighting</h2>
               <p className="al-service-short-description">
                 Soft lighting that changes inside look of your car
               </p>

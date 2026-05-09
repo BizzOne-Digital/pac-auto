@@ -45,13 +45,6 @@
   padding: 0 20px;
 }
 
-.about-hero__title {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin: 0 0 20px;
-  line-height: 1.1;
-}
 
 .title-line {
   display: block;
@@ -75,15 +68,6 @@
   }
 }
 
-.about-hero__subtitle {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  color: rgba(255, 255, 255, 0.8);
-  margin: 0;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: subtitleFadeIn 0.8s ease forwards;
-  animation-delay: 0.6s;
-}
 
 @keyframes subtitleFadeIn {
   to {

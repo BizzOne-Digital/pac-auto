@@ -5,7 +5,7 @@ import './OilChange.css'
 function OilChange() {
   const location = useLocation()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [serviceImage, setServiceImage] = useState('/EngineService.jpg')
+  const [serviceImage, setServiceImage] = useState('/dieselService.jpg')
 
   useEffect(() => {
     setIsLoaded(true)
@@ -24,8 +24,8 @@ function OilChange() {
           <div className="oc-hero-overlay" />
         </div>
         <div className="oc-hero-content">
-          <h1>Oil Change</h1>
-          <p>Smooth engine performance in every drive</p>
+          <h1 className="hero-heading-generic">Oil Change</h1>
+          <p className="hero-subtitle-generic">Premium engine maintenance • Performance optimization • Expert service</p>
         </div>
       </section>
 
