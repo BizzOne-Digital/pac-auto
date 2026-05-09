@@ -88,6 +88,73 @@ section p.hero-subtitle-generic {
   }
 }
 
+/* Specific Hero Title Classes - Increased Desktop Font Sizes */
+.about-hero__title,
+.services-hero__title,
+.hero-title-customization,
+.faq-hero__title,
+.booking-hero__title,
+.contact-hero__title {
+  margin: 0 0 20px !important;
+  font-size: clamp(2.2rem, 5.5vw, 4rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  text-align: center !important;
+}
+
+.hero-title-premium-main {
+  margin: 0 0 20px !important;
+  font-size: clamp(2.2rem, 5.5vw, 4rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  text-align: left !important;
+}
+
+.hero-subtitle-premium-services {
+  margin: 0 0 20px !important;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-align: left !important;
+  line-height: 1.4 !important;
+}
+
+/* Responsive adjustments for specific hero titles */
+@media (max-width: 768px) {
+  .about-hero__title,
+  .services-hero__title,
+  .hero-title-customization,
+  .faq-hero__title,
+  .booking-hero__title,
+  .contact-hero__title,
+  .hero-title-premium-main {
+    font-size: clamp(1.8rem, 6vw, 2.8rem) !important;
+  }
+  
+  .hero-subtitle-premium-services {
+    font-size: clamp(1rem, 2.8vw, 1.2rem) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero__title,
+  .services-hero__title,
+  .hero-title-customization,
+  .faq-hero__title,
+  .booking-hero__title,
+  .contact-hero__title,
+  .hero-title-premium-main {
+    font-size: clamp(1.6rem, 5vw, 2.2rem) !important;
+  }
+  
+  .hero-subtitle-premium-services {
+    font-size: clamp(0.95rem, 3vw, 1.1rem) !important;
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .hero-heading-generic .title-line,
