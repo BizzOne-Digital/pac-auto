@@ -66,7 +66,7 @@ body::-webkit-scrollbar {
   left: 50%;
   transform: translateX(-50%);
   width: min(1180px, 92%);
-  z-index: 20;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: space-between;

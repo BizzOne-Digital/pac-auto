@@ -336,12 +336,6 @@ function Home() {
               <Link to="/mobile-detailing" className="booking-cta__btn booking-cta__btn--primary">
                 Book Now
               </Link>
-              <Link
-                to="/mobile-detailing"
-                className="booking-cta__btn booking-cta__btn--secondary"
-              >
-                View Packages
-              </Link>
             </div>
           </div>
 
@@ -350,9 +344,6 @@ function Home() {
               <div className="booking-cta-card__top">
                 <div className="booking-cta-card__badge">Mobile Detailing</div>
                 <div className="booking-cta-card__title">Booking Preview</div>
-                <div className="booking-cta-card__subtitle">
-                  Choose a package, pick a time, and we’ll handle the rest.
-                </div>
               </div>
 
               <div className="booking-cta-card__form" aria-hidden="true">
