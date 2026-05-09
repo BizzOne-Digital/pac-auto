@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import './Services.css'
 import '../styles/hero-headings.css'
+import { TITLE_TO_ROUTE } from '../utils/routeConstants'
 
 const CAROUSEL_SERVICES = [
   {
@@ -215,7 +216,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">Vinyl Wrapping</h3>
                 <p className="service-gallery-description">Premium car transformation with custom vinyl designs</p>
-                <Link to="/services/vinyl-wrapping" state={{ image: '/vinnylwrapping.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['Vinyl Wrapping']} state={{ image: '/vinnylwrapping.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>
@@ -225,7 +226,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">Paint Correction</h3>
                 <p className="service-gallery-description">Professional paint restoration and surface correction</p>
-                <Link to="/services/paint-correction" state={{ image: '/PaintCorrection.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['Paint Correction']} state={{ image: '/PaintCorrection.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>
@@ -235,7 +236,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">Car Detailing</h3>
                 <p className="service-gallery-description">Professional interior and exterior detailing service</p>
-                <Link to="/services/detailing" state={{ image: '/CarDetailing.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['Car Detailing']} state={{ image: '/CarDetailing.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>
@@ -245,7 +246,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">Ambient Lighting</h3>
                 <p className="service-gallery-description">Custom interior LED lighting solutions</p>
-                <Link to="/services/ambient-lighting" state={{ image: '/ambientLighting.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['Ambient Lighting']} state={{ image: '/ambientLighting.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>
@@ -255,7 +256,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">Starlight Headliner</h3>
                 <p className="service-gallery-description">Luxury ceiling starlight installation</p>
-                <Link to="/services/starlight-headliner" state={{ image: '/starLight.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['Starlight Headliner']} state={{ image: '/starLight.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>
@@ -265,7 +266,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">Dashcam Installation</h3>
                 <p className="service-gallery-description">Advanced safety and security recording system</p>
-                <Link to="/services/dashcam" state={{ image: '/car dashcam installation dashboard view modern car tech.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['Dashcam Installation']} state={{ image: '/car dashcam installation dashboard view modern car tech.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>
@@ -275,7 +276,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">CarPlay Installation</h3>
                 <p className="service-gallery-description">Seamless smartphone integration in your car</p>
-                <Link to="/services/carplay-installation" state={{ image: '/carplay installation touchscreen dashboard modern car interior.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['CarPlay Installation']} state={{ image: '/carplay installation touchscreen dashboard modern car interior.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>
@@ -315,7 +316,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">Ceramic Coating</h3>
                 <p className="service-gallery-description">Advanced paint protection and shine</p>
-                <Link to="/services/ceramic-coating" state={{ image: '/ceramicCoating.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['Ceramic Coating']} state={{ image: '/ceramicCoating.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>
@@ -325,7 +326,7 @@ function Services() {
               <div className="service-gallery-content">
                 <h3 className="service-gallery-title">Paint Protection Film</h3>
                 <p className="service-gallery-description">Ultimate paint protection solution</p>
-                <Link to="/services/paint-protection-film" state={{ image: '/paint protection film glossy car surface close up.jpg' }} className="view-detail-btn">View Detail</Link>
+                <Link to={TITLE_TO_ROUTE['Paint Protection Film']} state={{ image: '/paint protection film glossy car surface close up.jpg' }} className="view-detail-btn">View Detail</Link>
               </div>
             </div>
           </div>

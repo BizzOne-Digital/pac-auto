@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import './Customizations.css'
 import '../styles/hero-headings.css'
 import customizations from '../data/customizations'
+import { SERVICE_ROUTES } from '../utils/routeConstants'
 
 function Customizations() {
   const [activeId, setActiveId] = useState(customizations[0]?.id)
@@ -126,13 +127,13 @@ return (
                   <h3 className="display-title">{active.title}</h3>
                   <p className="display-description">{active.description}</p>
                   
-                  <button className="cta-button">
+                  <Link to={`/services/${activeId}`} className="cta-button">
                     <span>Book Consultation</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
-                  </button>
+                  </Link>
                 </div>
               </div>
               
@@ -162,8 +163,9 @@ return (
                 const isActive = item.id === activeId
                 
                 return (
-                  <button
+                  <Link
                     key={item.id}
+                    to={`/services/${item.id}`}
                     className={`list-item ${isActive ? 'active' : ''}`}
                     onClick={() => handleItemClick(item.id)}
                     style={{ '--item-index': index }}
@@ -190,7 +192,7 @@ return (
                     
                     {/* Hover Glow */}
                     <div className="item-glow" />
-                  </button>
+                  </Link>
                 )
               })}
             </div>
@@ -269,20 +271,9 @@ return (
         
         <div className="gallery-grid-cinematic">
           {customizations.map((item, index) => {
-            // Map customization IDs to service routes
+            // Map customization IDs to service routes using unified constants
             const getServiceRoute = (id) => {
-              const routeMap = {
-                'vinyl-wrapping': '/services/vinyl-wrapping',
-                'detailing': '/services/detailing',
-                'paint-correction': '/services/paint-correction',
-                'ambient-lighting': '/services/ambient-lighting',
-                'starlights': '/services/starlight-headliner',
-                'dashcams': '/services/dashcam',
-                'carplay-installs': '/services/carplay-installation',
-                'ppf': '/services/paint-protection-film',
-                'ceramic-coating': '/services/ceramic-coating'
-              }
-              return routeMap[id] || '/services'
+              return SERVICE_ROUTES[id] || '/services'
             }
 
             return (

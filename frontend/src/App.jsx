@@ -37,8 +37,8 @@ function App() {
         <Route path="/services/paint-correction" element={<PaintCorrection />} />
         <Route path="/services/detailing" element={<CarDetailing />} />
         <Route path="/services/ambient-lighting" element={<AmbientLighting />} />
-        <Route path="/services/starlight-headliner" element={<StarlightHeadliner />} />
-        <Route path="/services/dashcam" element={<Dashcam />} />
+        <Route path="/services/starlights" element={<StarlightHeadliner />} />
+        <Route path="/services/dashcams" element={<Dashcam />} />
         <Route path="/services/carplay-installs" element={<CarPlayInstallation />} />
         <Route path="/services/ppf" element={<PaintProtectionFilm />} />
         <Route path="/services/ceramic-coating" element={<CeramicCoating />} />

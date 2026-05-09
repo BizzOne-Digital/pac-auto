@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './HomeServicesSection.css'
+import { TITLE_TO_ROUTE } from '../utils/routeConstants'
 
 const homeServices = [
   {
@@ -65,17 +66,9 @@ function useScrollAnimation(threshold = 0.2) {
 function ServiceCard({ service, index }) {
   const { ref, isVisible } = useScrollAnimation(0.15)
 
-  // Map service titles to their respective routes
+  // Map service titles to their respective routes using unified constants
   const getServiceRoute = (title) => {
-    const routeMap = {
-      'Vinyl Wrapping': '/services/vinyl-wrapping',
-      'Paint Correction': '/services/paint-correction',
-      'Car Detailing': '/services/detailing',
-      'Ambient Lighting': '/services/ambient-lighting',
-      'Starlight Headliner': '/services/starlight-headliner',
-      'Dashcam Installation': '/services/dashcam'
-    }
-    return routeMap[title] || '/services'
+    return TITLE_TO_ROUTE[title] || '/services'
   }
 
   return (
