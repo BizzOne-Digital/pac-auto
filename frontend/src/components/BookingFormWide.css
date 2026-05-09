@@ -2,9 +2,9 @@
 
 .wide-booking-container {
   padding: 2rem;
-  max-width: 1920px !important;
+  max-width: 1600px !important;
   margin: 0 auto;
-  width: 98% !important;
+  width: 85% !important;
   min-height: 100vh;
 }
 

@@ -46,11 +46,11 @@
 }
 
 .booking-content__inner {
-  max-width: 1920px;
+  max-width: 1600px;
   margin: 0 auto;
   display: grid;
   gap: 22px;
-  width: 98%;
+  width: 85%;
 }
 
 /* Packages */
