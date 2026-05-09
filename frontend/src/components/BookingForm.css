@@ -2,9 +2,9 @@
 
 .bf-booking-form-section {
   padding: 2rem;
-  max-width: 1600px;
+  max-width: 1800px;
   margin: 0 auto;
-  width: 100%;
+  width: 95%;
 }
 
 .bf-booking-form-card {
@@ -179,22 +179,24 @@
 /* Responsive Design - Unique Classes */
 @media (max-width: 1400px) {
   .bf-booking-form-section {
-    max-width: 1400px;
+    max-width: 1600px;
     padding: 1.8rem;
+    width: 90%;
   }
 }
 
 @media (max-width: 1200px) {
   .bf-booking-form-section {
-    max-width: 1200px;
+    max-width: 1400px;
     padding: 1.5rem;
+    width: 88%;
   }
 }
 
 @media (max-width: 768px) {
   .bf-booking-form-section {
     padding: 1rem;
-    width: 95%;
+    width: 90%;
     margin: 0 auto;
   }
   

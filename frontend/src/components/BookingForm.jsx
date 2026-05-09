@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { sendBookingEmail } from './FormspreeConfig'
-import './BookingForm.css'
+import './BookingFormWide.css'
 
 function BookingForm() {
   const [formData, setFormData] = useState({
@@ -69,19 +69,19 @@ function BookingForm() {
   }
 
   return (
-    <section className="bf-booking-form-section" aria-label="Booking form">
-      <div className="bf-booking-form-card">
-        <header className="bf-booking-form-card__head">
+    <section className="wide-booking-container" aria-label="Booking form">
+      <div className="wide-booking-card">
+        <header className="wide-booking-header">
           <h2>Booking Details</h2>
           <p>
             Fill in your details to book your mobile detailing service
           </p>
         </header>
 
-        <form className="bf-booking-form" onSubmit={handleSubmit}>
-          <div className="bf-booking-form__row bf-booking-form__row--two">
-            <label className="bf-booking-field">
-              <span>Full Name</span>
+        <form className="wide-booking-form" onSubmit={handleSubmit}>
+          <div className="wide-booking-row wide-booking-row--two">
+            <label className="wide-booking-field">
+              <span className="wide-booking-label">Full Name</span>
               <input
                 type="text"
                 name="name"
@@ -90,12 +90,12 @@ function BookingForm() {
                 onChange={handleChange}
                 required
                 disabled={loading}
-                className="bf-booking-input"
+                className="wide-booking-input"
               />
             </label>
 
-            <label className="bf-booking-field">
-              <span>Email Address</span>
+            <label className="wide-booking-field">
+              <span className="wide-booking-label">Email Address</span>
               <input
                 type="email"
                 name="email"
@@ -104,14 +104,14 @@ function BookingForm() {
                 onChange={handleChange}
                 required
                 disabled={loading}
-                className="bf-booking-input"
+                className="wide-booking-input"
               />
             </label>
           </div>
 
-          <div className="bf-booking-form__row">
-            <label className="bf-booking-field">
-              <span>Phone Number</span>
+          <div className="wide-booking-row">
+            <label className="wide-booking-field">
+              <span className="wide-booking-label">Phone Number</span>
               <input
                 type="tel"
                 name="phone"
@@ -120,13 +120,13 @@ function BookingForm() {
                 onChange={handleChange}
                 required
                 disabled={loading}
-                className="bf-booking-input"
+                className="wide-booking-input"
               />
             </label>
           </div>
 
-          <label className="bf-booking-field">
-            <span>Address</span>
+          <label className="wide-booking-field">
+            <span className="wide-booking-label">Address</span>
             <input
               type="text"
               name="address"
@@ -135,12 +135,12 @@ function BookingForm() {
               onChange={handleChange}
               required
               disabled={loading}
-              className="bf-booking-input"
+              className="wide-booking-input"
             />
           </label>
 
-          <label className="bf-booking-field">
-            <span>Car Model</span>
+          <label className="wide-booking-field">
+            <span className="wide-booking-label">Car Model</span>
             <input
               type="text"
               name="carModel"
@@ -149,19 +149,19 @@ function BookingForm() {
               onChange={handleChange}
               required
               disabled={loading}
-              className="bf-booking-input"
+              className="wide-booking-input"
             />
           </label>
 
-          <label className="bf-booking-field">
-            <span>Service Type</span>
+          <label className="wide-booking-field">
+            <span className="wide-booking-label">Service Type</span>
             <select
               name="service"
               value={formData.service}
               onChange={handleChange}
               required
               disabled={loading}
-              className="bf-booking-select"
+              className="wide-booking-select"
             >
               <option value="">Select a service</option>
               <option value="tires">Tires</option>
@@ -180,9 +180,9 @@ function BookingForm() {
             </select>
           </label>
 
-          <div className="bf-booking-form__row bf-booking-form__row--two">
-            <label className="bf-booking-field">
-              <span>Date</span>
+          <div className="wide-booking-row wide-booking-row--two">
+            <label className="wide-booking-field">
+              <span className="wide-booking-label">Date</span>
               <input
                 type="date"
                 name="date"
@@ -190,12 +190,12 @@ function BookingForm() {
                 onChange={handleChange}
                 required
                 disabled={loading}
-                className="bf-booking-input"
+                className="wide-booking-input"
               />
             </label>
 
-            <label className="bf-booking-field">
-              <span>Time</span>
+            <label className="wide-booking-field">
+              <span className="wide-booking-label">Time</span>
               <input
                 type="time"
                 name="time"
@@ -203,19 +203,19 @@ function BookingForm() {
                 onChange={handleChange}
                 required
                 disabled={loading}
-                className="bf-booking-input"
+                className="wide-booking-input"
               />
             </label>
           </div>
 
-          {error ? <div className="bf-booking-alert bf-booking-alert--error">{error}</div> : null}
+          {error ? <div className="wide-booking-alert wide-booking-alert--error">{error}</div> : null}
           {success ? (
-            <div className="bf-booking-alert bf-booking-alert--success">{success}</div>
+            <div className="wide-booking-alert wide-booking-alert--success">{success}</div>
           ) : null}
 
           <button
             type="submit"
-            className="bf-booking-submit"
+            className="wide-booking-submit"
             disabled={loading}
           >
             {loading ? 'Submitting…' : 'Confirm Booking'}
