@@ -20,7 +20,7 @@ function Footer() {
               PHANTOM AUTO CENTER 
             </p>
             <p className="lux-footer__description">
-              Your premier destination for luxury car care and customization. We provide exceptional automotive services with attention to detail and quality craftsmanship.
+              Your premier destination for luxury car care and customization.. We provide exceptional automotive services with attention to detail and quality craftsmanship.
             </p>
           </section>
 
